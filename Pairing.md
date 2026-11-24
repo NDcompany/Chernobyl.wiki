@@ -63,9 +63,9 @@ If the phone is already paired, the screen also says which host the new pairing 
 
 The setup script turns on an access token, and every connection beyond loopback needs one.
 
-### Phone app after 0.1.0
+### Phone app 0.1.1 and later (release v0.1.2 on)
 
-The next release of the phone app fixes the token order, so the setup script's instructions work as written:
+Version 0.1.1 of the phone app fixes the token order, so the setup script's instructions work as written:
 
 1. Open **Connect a host** and paste the token from the PowerShell window into **Access token (optional)**, in the form under the pairing box.
 2. Scan or paste the pairing QR code and tap **Pair with this host**. The token is saved with that pairing.

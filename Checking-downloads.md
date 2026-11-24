@@ -9,7 +9,7 @@ A matching checksum proves the file is the one the release published and was not
 Each line is a checksum, two spaces and a file name:
 
 ```text
-<64 hex characters>  chernobyl-0.1.0-android.apk
+<64 hex characters>  chernobyl-0.1.1-android.apk
 <64 hex characters>  chernobyl-companion-0.1.1-windows-x64.exe
 <64 hex characters>  chernobyl-kitkat-0.2.0-android4.4.apk
 ```
@@ -55,7 +55,7 @@ c8cc22bdfb6c244447d2a5beb007f8fd6adcd20fb8632b0e5998c6b96ead7d36
 If you have the Android SDK build tools, you can compare it with:
 
 ```bash
-apksigner verify --print-certs chernobyl-0.1.0-android.apk
+apksigner verify --print-certs chernobyl-0.1.1-android.apk
 ```
 
 Look for the line `certificate SHA-256 digest` and check that it matches.
