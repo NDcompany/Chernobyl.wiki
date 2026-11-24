@@ -61,13 +61,30 @@ If the phone is already paired, the screen also says which host the new pairing 
 
 ## Enter the access token
 
-The setup script turns on an access token, and every connection beyond loopback needs one. In version 0.1.0 of the phone app, saving a pairing clears any token stored before it, so enter the token **after** you pair:
+The setup script turns on an access token, and every connection beyond loopback needs one.
+
+### Phone app after 0.1.0
+
+The next release of the phone app fixes the token order, so the setup script's instructions work as written:
+
+1. Open **Connect a host** and paste the token from the PowerShell window into **Access token (optional)**, in the form under the pairing box.
+2. Scan or paste the pairing QR code and tap **Pair with this host**. The token is saved with that pairing.
+
+Already paired without the token? Open **Connect a host** again, fill in **Name**, **Address** and the token, and tap **Connect host**: the app reconnects with the token straight away, with no restart.
+
+A token belongs to the PC it was entered for. Pairing a different PC deletes it, so the phone never sends one PC's token to another.
+
+### Phone app 0.1.0 (releases v0.1.0 and v0.1.1)
+
+In version 0.1.0, saving a pairing clears any token stored before it, so enter the token **after** you pair:
 
 1. Pair as above. Home shows **Access denied, re-pair this phone** while the app has no token. This is expected at this point.
 2. Open **Profile**, **Connected hosts**, **Connect a host**.
 3. Scroll down to the form under the pairing box. Fill in **Name** and **Address** (any name, and your PC's address with the port, such as `192.168.1.50:8787`), and paste the token from the PowerShell window into **Access token (optional)**.
 4. Tap **Connect host**. The token goes into the phone's keystore.
 5. Close the app fully and open it again: tap **Force stop** in the app's Android settings (App info), or swipe it away from recent apps. It then connects with the token.
+
+The setup script's own instructions say to enter the token first and then scan. With app 0.1.0 that order leaves no token stored, so use the order above.
 
 The form itself only adds a host card to the dashboard; it is the token it stores that matters. To check, open **Profile**, **Security & device**: **Host token** should say **Stored in keystore**.
 
@@ -78,8 +95,6 @@ The form itself only adds a host card to the dashboard; it is the token it store
 ![Security and device settings showing the pairing with its device id and Host token: Stored in keystore](images/phone-settings-security-token.png)
 
 *Paired, with the token stored.*
-
-The setup script's own instructions say to enter the token first and then scan. With app 0.1.0 that order leaves no token stored, so use the order above.
 
 ## Allow notifications
 

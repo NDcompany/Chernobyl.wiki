@@ -14,7 +14,7 @@ The app stopped trying because the companion refused it. Common causes:
 
 | Cause | Fix |
 | --- | --- |
-| No access token stored on the phone, or the wrong one (close code 4001) | Enter the token after pairing: see [Pairing](Pairing#enter-the-access-token). Check **Profile**, **Security & device**: **Host token** should say **Stored in keystore**. |
+| No access token stored on the phone, or the wrong one (close code 4001) | Enter the token with **Connect host**: see [Pairing](Pairing#enter-the-access-token) (app 0.1.0 also needs a restart after it; later versions reconnect at once). Check **Profile**, **Security & device**: **Host token** should say **Stored in keystore**. |
 | The phone was revoked on the PC (4003) | Pair again with a new QR code, if the phone should have access. |
 | The pairing offer had expired (over 5 minutes) or was already used | Print a new QR code with `--pair` and pair again. |
 | The PC's companion was reinstalled or its data folder deleted | Pair again. |
