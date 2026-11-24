@@ -1,0 +1,74 @@
+# Checking downloads
+
+Every release publishes a file called `SHA256SUMS.txt` next to the apps. It lists the SHA-256 checksum of each file in the release. Check a file against it before you run or install it, especially the Windows companion, which is not code-signed.
+
+A matching checksum proves the file is the one the release published and was not damaged or swapped on the way. It does not prove who made it, because the companion has no code-signing certificate.
+
+## What the checksum file looks like
+
+Each line is a checksum, two spaces and a file name:
+
+```text
+<64 hex characters>  chernobyl-0.1.0-android.apk
+<64 hex characters>  chernobyl-companion-0.1.1-windows-x64.exe
+<64 hex characters>  chernobyl-kitkat-0.2.0-android4.4.apk
+```
+
+## Check a file on Windows
+
+1. Download the file you want and `SHA256SUMS.txt` from the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest) into the same folder.
+2. Open PowerShell in that folder.
+3. Print the file's checksum:
+
+   ```powershell
+   Get-FileHash .\chernobyl-companion-0.1.1-windows-x64.exe -Algorithm SHA256
+   ```
+
+4. Print the line for that file from the checksum list:
+
+   ```powershell
+   Select-String chernobyl-companion-0.1.1-windows-x64.exe .\SHA256SUMS.txt
+   ```
+
+5. Compare the two values. PowerShell prints the hash in capitals and the file uses lower case; the letters and digits must be the same.
+
+If they differ, delete the file and download it again. Do not run a file whose checksum does not match.
+
+## Check files on Linux or macOS
+
+Put the files and `SHA256SUMS.txt` in one folder and run:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+Each file you downloaded should report `OK`.
+
+## Check the Android app's signature
+
+Both APKs are signed with the CHERNOBYL release key. The release notes give the certificate's SHA-256:
+
+```text
+c8cc22bdfb6c244447d2a5beb007f8fd6adcd20fb8632b0e5998c6b96ead7d36
+```
+
+If you have the Android SDK build tools, you can compare it with:
+
+```bash
+apksigner verify --print-certs chernobyl-0.1.0-android.apk
+```
+
+Look for the line `certificate SHA-256 digest` and check that it matches.
+
+Updates must be signed with the same key. Android refuses to install an update signed with a different key over the installed app.
+
+## Windows SmartScreen
+
+Because the companion is not code-signed, Windows may show "Windows protected your PC" the first time you run it. This is expected. After you have checked the checksum:
+
+1. Click **More info**.
+2. Click **Run anyway**.
+
+You can also right-click the file, choose **Properties**, tick **Unblock** and click **Apply** before you run it.
+
+Next: [Install the companion](Install-the-companion).
