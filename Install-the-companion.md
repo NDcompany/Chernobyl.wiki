@@ -12,7 +12,7 @@ You need:
 
 From the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest), download:
 
-- `chernobyl-companion-0.1.1-windows-x64.exe` (the companion)
+- `chernobyl-companion-0.1.3-windows-x64.exe` (the companion)
 - `SHA256SUMS.txt`
 - **Source code (zip)**, which contains the setup script `scripts\setup-windows.ps1`
 
@@ -29,7 +29,7 @@ cargo build --release --manifest-path services/companion-rs/Cargo.toml
 Extract the source zip, open PowerShell in that folder and run the script with your project folders. Point `-Exe` at the companion you downloaded:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.1.1-windows-x64.exe"
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.1.3-windows-x64.exe"
 ```
 
 If you built the companion yourself, leave out `-Exe`: the script uses `services\companion-rs\target\release\chernobyl-companion.exe` by default.
@@ -45,7 +45,9 @@ The script does this, in order:
 5. Registers start-on-login and starts the companion in the background, without a window.
 6. Prints the access token and a pairing QR code for `ws://<this PC's LAN address>:8787`.
 
-Keep the PowerShell window open: you need the token and the QR code for [Pairing](Pairing). Each QR code works once and expires after 5 minutes. The script prints the command for a new one at the end.
+Keep the PowerShell window open: you need the QR code for [Pairing](Pairing). Each QR code works once and expires after 5 minutes. For a new one, open **Pair phone with CHERNOBYL** from the Start menu.
+
+The companion and ngrok run under small hidden launchers that start them again about 10 seconds after a crash.
 
 ![The companion printing a pairing QR code in PowerShell, with the payload line above it and a note that the offer is valid for 300 seconds and single use](images/windows-companion-pairing-qr.png)
 
@@ -69,7 +71,9 @@ Keep the PowerShell window open: you need the token and the QR code for [Pairing
 | `-TunnelUrl wss://host` | Adds a second address for when you are away from home, a tunnel you run yourself. Turns on `requireE2e` and checks that the tunnel reaches the companion. See [Remote access](Remote-access). |
 | `-NgrokDomain <name>.ngrok-free.dev` | Runs an ngrok tunnel for you, now and at every login, and sets `-TunnelUrl`. Run `ngrok config add-authtoken` once yourself first. |
 | `-Ngrok <path>` | Where `ngrok.exe` is. Default `C:\ngrok\ngrok.exe`. |
-| `-ConfigOnly` | Only writes `companion.json` (and the OpenCode launcher). Installs, starts and registers nothing. Useful to see what setup would write. |
+| `-KeepAwake` | Keeps the PC from sleeping on its idle timer while the companion runs, so the phone can reach it. The screen still turns off, and the lid and the Sleep button still work. Uses more power on battery. |
+| `-NewToken` | Replaces the access token, for when someone else saw the old one. Phones paired with the old token must pair again. |
+| `-ConfigOnly` | Only writes `companion.json` (and the launchers). Installs, starts and registers nothing. Useful to see what setup would write. |
 | `-NoAutostart` | Does not register start-on-login for the companion, ngrok or OpenCode. |
 
 For example, Claude Code and Codex in two folders, with phone approvals for terminal sessions:
@@ -128,13 +132,14 @@ The companion's default settings, used when you start it without running the set
 
 ## Update the companion
 
-Download the new exe, check it, and either replace `%LOCALAPPDATA%\Programs\CHERNOBYL\chernobyl-companion.exe` or run the setup script again with `-Exe` pointing at the new file. Restart the companion. Your pairing stays.
+Download the new exe, check it, and run the setup script again with the same switches as before and `-Exe` pointing at the new file. Your pairing stays.
 
 ## Remove it
 
 1. Run `chernobyl-companion.exe --uninstall-autostart` (and `--uninstall-hooks` if you used `-PhoneApprovals`).
-2. Stop the companion.
+2. End the `wscript.exe` processes that run `companion.vbs` and `ngrok-tunnel.vbs` in Task Manager, then `chernobyl-companion.exe` and `ngrok.exe`.
 3. Delete `%APPDATA%\CHERNOBYL` and `%LOCALAPPDATA%\Programs\CHERNOBYL`.
-4. Optionally remove the `HOST_TOKEN` user environment variable and the "CHERNOBYL companion" firewall rule.
+4. Delete the **Pair phone with CHERNOBYL** Start menu entry and, if you used `-NgrokDomain`, the `CHERNOBYL ngrok` value in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+5. Optionally remove the `HOST_TOKEN` user environment variable and the "CHERNOBYL companion" firewall rule.
 
 Next: [Pairing](Pairing).

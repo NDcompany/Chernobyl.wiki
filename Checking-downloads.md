@@ -9,8 +9,8 @@ A matching checksum proves the file is the one the release published and was not
 Each line is a checksum, two spaces and a file name:
 
 ```text
-<64 hex characters>  chernobyl-0.1.1-android.apk
-<64 hex characters>  chernobyl-companion-0.1.1-windows-x64.exe
+<64 hex characters>  chernobyl-0.1.3-android.apk
+<64 hex characters>  chernobyl-companion-0.1.3-windows-x64.exe
 <64 hex characters>  chernobyl-kitkat-0.2.0-android4.4.apk
 ```
 
@@ -21,13 +21,13 @@ Each line is a checksum, two spaces and a file name:
 3. Print the file's checksum:
 
    ```powershell
-   Get-FileHash .\chernobyl-companion-0.1.1-windows-x64.exe -Algorithm SHA256
+   Get-FileHash .\chernobyl-companion-0.1.3-windows-x64.exe -Algorithm SHA256
    ```
 
 4. Print the line for that file from the checksum list:
 
    ```powershell
-   Select-String chernobyl-companion-0.1.1-windows-x64.exe .\SHA256SUMS.txt
+   Select-String chernobyl-companion-0.1.3-windows-x64.exe .\SHA256SUMS.txt
    ```
 
 5. Compare the two values. PowerShell prints the hash in capitals and the file uses lower case; the letters and digits must be the same.
@@ -55,7 +55,7 @@ c8cc22bdfb6c244447d2a5beb007f8fd6adcd20fb8632b0e5998c6b96ead7d36
 If you have the Android SDK build tools, you can compare it with:
 
 ```bash
-apksigner verify --print-certs chernobyl-0.1.1-android.apk
+apksigner verify --print-certs chernobyl-0.1.3-android.apk
 ```
 
 Look for the line `certificate SHA-256 digest` and check that it matches.

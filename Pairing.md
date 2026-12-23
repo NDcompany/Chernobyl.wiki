@@ -2,12 +2,12 @@
 
 Pairing connects your phone to the companion on your PC. It happens once per phone. There are no accounts: the phone's identity is the key it receives when you pair.
 
-Before you start, [install the companion](Install-the-companion) and keep its PowerShell window open. You need the pairing QR code it printed and, if the companion uses one, its access token. The setup script always creates a token.
+Before you start, [install the companion](Install-the-companion) and keep its PowerShell window open. You need the pairing QR code it printed. For a new code at any time, open **Pair phone with CHERNOBYL** from the Start menu.
 
 ## How pairing works
 
 - The companion prints a QR code that works **once** and expires after **5 minutes**.
-- The QR code carries the PC's address (or several), a host id, a device id and a 256-bit key made for this one phone.
+- The QR code carries the PC's address (or several), a host id, a device id, a 256-bit key made for this one phone and, from version 0.1.3, the companion's access token. Keep it to yourself: whoever scans a fresh code can pair with your PC.
 - When the phone connects, phone and PC prove to each other that they hold that key. The first connection then replaces the key with a new one, so the same QR code is refused if anyone tries it again.
 - From then on every message is encrypted end to end. The key stays in the Android Keystore on the phone and is protected by Windows on the PC.
 
@@ -15,27 +15,27 @@ Before you start, [install the companion](Install-the-companion) and keep its Po
 
 1. Open CHERNOBYL and tap **Pair with a host** on the welcome screen. (If you are already in the app, open **Profile**, **Connected hosts**, **Connect a host**.)
 2. Tap **Scan QR code** and allow the camera when Android asks.
-3. Point the camera at the QR code in the PowerShell window.
-4. Check the details the app shows under the payload: host, device, every address it will connect to, and when the offer expires.
-5. Tap **Pair with this host**.
+3. Point the camera at the QR code on the PC. The app pairs at once.
+
+If the phone is already paired with another PC, the app shows the details first and pairs only when you tap **Pair with this host**.
 
 The app shows "Paired, reconnecting" and returns to Home. When the connection is up, the top of Home says how many hosts are online.
 
-![Connect a host screen with How it works, Pair with QR, a Scan QR code button, a box for the pairing payload and a Pair with this host button](images/phone-connect-host.png)
+![Connect a host screen with a Scan QR code button and a No camera? Enter it by hand link](images/phone-connect-host.png)
 
-*The Connect a host screen. Scan the QR code, or paste the payload line into the box.*
+*The Connect a host screen.*
 
 ![Android asking whether CHERNOBYL may take pictures and record video, with While using the app, Only this time and Don't allow](images/phone-camera-permission.png)
 
 *The camera is used only to read the pairing QR code.*
 
-![The QR scanner open inside the Connect a host screen with a square viewfinder and a Close scanner button](images/phone-scan-qr.png)
+![The QR scanner on its own full screen, with a square viewfinder and a Close scanner button](images/phone-scan-qr.png)
 
-*The scanner. Hold the phone close to the screen. (This capture comes from an emulator's test camera.)*
+*The scanner. Fit the whole code inside the frame. (This capture comes from an emulator's test camera.)*
 
 ### If you cannot scan
 
-The companion prints a line that starts with `payload:` above the QR code. Copy everything after `payload:` (the part in curly brackets) to your phone, paste it into the box under **Scan QR code**, and tap **Pair with this host**. The companion also prints only that line when the QR code would be too large, for example with several addresses.
+The companion prints a line that starts with `payload:` above the QR code. Copy everything after `payload:` (the part in curly brackets) to your phone, tap **No camera? Enter it by hand**, paste it into the box, and tap **Pair with this host**. The companion also prints only that line when the QR code would be too large, for example with several addresses.
 
 ![The pasted pairing payload, blurred, with the host, device, endpoint and expiry time listed under it above the Pair with this host button](images/phone-pair-paste.png)
 
@@ -59,38 +59,24 @@ If the phone is already paired, the screen also says which host the new pairing 
 
 *After you tap Pair with this host.*
 
-## Enter the access token
+## The access token
 
-The setup script turns on an access token, and every connection beyond loopback needs one.
+The setup script turns on an access token, and every connection beyond loopback needs one. From version 0.1.3 the QR code brings it, so there is nothing to type.
 
-### Phone app 0.1.1 and later (release v0.1.2 on)
+You type the token yourself only when the phone app or the companion is older than 0.1.3, or with the [Android 4.4 tablet client](Android-4.4-tablet-client). In the phone app:
 
-Version 0.1.1 of the phone app fixes the token order, so the setup script's instructions work as written:
+1. Open **Connect a host**, tap **No camera? Enter it by hand**, and paste the token into **Access token (optional)**. (Versions before 0.1.3 show the form right under the pairing box.)
+2. Scan or paste the pairing QR code. The token is saved with that pairing.
 
-1. Open **Connect a host** and paste the token from the PowerShell window into **Access token (optional)**, in the form under the pairing box.
-2. Scan or paste the pairing QR code and tap **Pair with this host**. The token is saved with that pairing.
+Already paired without the token? Open the same form again, fill in **Name**, **Address** and the token, and tap **Connect host**: the app reconnects with it straight away.
 
-Already paired without the token? Open **Connect a host** again, fill in **Name**, **Address** and the token, and tap **Connect host**: the app reconnects with the token straight away, with no restart.
+Version 0.1.0 of the app loses a token entered before pairing. Install the latest version instead.
 
-A token belongs to the PC it was entered for. Pairing a different PC deletes it, so the phone never sends one PC's token to another.
-
-### Phone app 0.1.0 (releases v0.1.0 and v0.1.1)
-
-In version 0.1.0, saving a pairing clears any token stored before it, so enter the token **after** you pair:
-
-1. Pair as above. Home shows **Access denied, re-pair this phone** while the app has no token. This is expected at this point.
-2. Open **Profile**, **Connected hosts**, **Connect a host**.
-3. Scroll down to the form under the pairing box. Fill in **Name** and **Address** (any name, and your PC's address with the port, such as `192.168.1.50:8787`), and paste the token from the PowerShell window into **Access token (optional)**.
-4. Tap **Connect host**. The token goes into the phone's keystore.
-5. Close the app fully and open it again: tap **Force stop** in the app's Android settings (App info), or swipe it away from recent apps. It then connects with the token.
-
-The setup script's own instructions say to enter the token first and then scan. With app 0.1.0 that order leaves no token stored, so use the order above.
-
-The form itself only adds a host card to the dashboard; it is the token it stores that matters. To check, open **Profile**, **Security & device**: **Host token** should say **Stored in keystore**.
+A token belongs to the PC it was entered for. Pairing a different PC deletes it, so the phone never sends one PC's token to another. To check it, open **Profile**, **Security & device**: **Host token** should say **Stored in keystore**.
 
 ![The manual form on the Connect a host screen with Name, Address, a masked Access token field, Local and Remote type chips and a Connect host button](images/phone-connect-host-form.png)
 
-*The form under the pairing box. Its token field stores the access token in the keystore.*
+*The form for entering a host by hand. Its token field stores the access token in the keystore.*
 
 ![Security and device settings showing the pairing with its device id and Host token: Stored in keystore](images/phone-settings-security-token.png)
 
