@@ -65,7 +65,7 @@ The terminal is off unless you turn it on. When it is on, the command line you r
 
 ## Delete your data
 
-- **Revoke a phone from the PC:** `chernobyl-companion --revoke <device-id>` (list devices with `--devices`). See [Pairing](Pairing#remove-a-phone).
+- **Remove a phone from the PC:** press **Remove** next to it in CHERNOBYL, or run `chernobyl-companion --revoke <device-id>` if you use the script. See [Pairing](Pairing#remove-a-phone).
 - **Disconnect on the phone:** Profile, Security & device, **Disconnect this computer**. This deletes the pairing key and token from the phone.
 - **Erase everything on the PC:** stop the companion, run `--uninstall-autostart`, and delete the CHERNOBYL folder.
 - **Erase everything on the phone:** uninstall the app or clear its storage.
