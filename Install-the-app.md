@@ -7,7 +7,7 @@ CHERNOBYL is not on Google Play. You install it from GitHub, and you can keep it
 ## 1. Download the APK
 
 1. On your phone, open the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest).
-2. Download `chernobyl-0.1.3-android.apk` (the version number changes with each release).
+2. Download `chernobyl-0.2.0-android.apk` (the version number changes with each release).
 3. If you want to check the file first, see [Checking downloads](Checking-downloads).
 
 ## 2. Install it
@@ -36,20 +36,16 @@ The first time, the app shows three short introduction slides. Tap **Next** to s
 
 Then the welcome screen gives you two choices. There is no account and no sign-in.
 
-![CHERNOBYL welcome screen with a Pair with a host button, an Explore the demo (Simulation) button and a note that no account is needed](images/phone-welcome.png)
-
-*The welcome screen: pair with your PC, or look around the demo first.*
-
-- **Pair with a host** connects the app to the companion on your PC. Set up the companion first: [Install the companion](Install-the-companion), then [Pairing](Pairing).
-- **Explore the demo (Simulation)** opens the app with sample data and no PC. See [Using demo mode](Using-demo-mode).
+- **Connect your computer** opens the scanner page. Set up your PC first: [Install CHERNOBYL on your PC](Install-the-companion), then [Pairing](Pairing).
+- **Try the demo** opens the app with sample data and no PC. See [Using demo mode](Using-demo-mode).
 
 ## Permissions the app asks for
 
-- **Camera**, only to scan the pairing QR code. If you refuse, you can paste the pairing line instead.
+- **Camera**, only to scan the code on your PC. If you refuse, you can [paste it as text](Pairing#if-you-cannot-scan) instead.
 - **Notifications**, so the app can alert you about approval requests and finished sessions. See [Notifications and background](Notifications-and-background).
 
 The app has no storage permission and does not ask to draw over other apps. App data is excluded from Android backups.
 
 ## Uninstall
 
-Uninstalling the app deletes its pairing key, token and settings from the phone. To stop the PC accepting the phone as well, [revoke it on the companion](Pairing#revoke-a-phone).
+Uninstalling the app deletes its pairing key, token and settings from the phone. To stop the PC accepting the phone as well, [remove it on the PC](Pairing#remove-a-phone).

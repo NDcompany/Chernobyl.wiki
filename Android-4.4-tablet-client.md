@@ -23,7 +23,7 @@ The screenshots on this page come from an Android 4.4 emulator paired with a com
 
    or use your tunnel's `wss://` address. Offers expire after 5 minutes and work once.
 2. Paste the `payload: {...}` line into the first field (or tap **Scan QR** and point the camera at the QR code).
-3. Type the access token into the second field. Unlike the phone app, the tablet takes the token on the same screen.
+3. Type the access token into the second field. [The setup script](Set-up-with-the-script) prints it. The Windows app does not show it, so the tablet works with the script setup only. Unlike the phone app, the tablet takes the token on the same screen.
 4. Tap **Pair and connect**.
 
 The rail on the left shows **Online** and Home fills in. "Keys stored in" on the Pair screen says whether the Android Keystore protects the stored key (the normal case) or only app-private storage.

@@ -1,86 +1,41 @@
 # Pairing
 
-Pairing connects your phone to the companion on your PC. It happens once per phone. There are no accounts: the phone's identity is the key it receives when you pair.
+Pairing connects your phone to your PC. You do it once per phone. There are no accounts.
 
-Before you start, [install the companion](Install-the-companion) and keep its PowerShell window open. You need the pairing QR code it printed. For a new code at any time, open **Pair phone with CHERNOBYL** from the Start menu.
+First [install CHERNOBYL on your PC](Install-the-companion) and [install the phone app](Install-the-app).
 
-## How pairing works
+## Connect the phone
 
-- The companion prints a QR code that works **once** and expires after **5 minutes**.
-- The QR code carries the PC's address (or several), a host id, a device id, a 256-bit key made for this one phone and, from version 0.1.3, the companion's access token. Keep it to yourself: whoever scans a fresh code can pair with your PC.
-- When the phone connects, phone and PC prove to each other that they hold that key. The first connection then replaces the key with a new one, so the same QR code is refused if anyone tries it again.
-- From then on every message is encrypted end to end. The key stays in the Android Keystore on the phone and is protected by Windows on the PC.
+Your phone and PC must be on the same Wi-Fi the first time, unless you set up a way in from [outside your home](Remote-access).
 
-## Pair the phone
+1. On the PC, open CHERNOBYL and press **Connect a phone**. After the first setup this page opens by itself.
+2. On the phone, open CHERNOBYL and tap **Connect your computer**, then **Scan the code**. Allow the camera when Android asks.
+3. Point the phone at the code. The app connects by itself.
 
-1. Open CHERNOBYL and tap **Pair with a host** on the welcome screen. (If you are already in the app, open **Profile**, **Connected hosts**, **Connect a host**.)
-2. Tap **Scan QR code** and allow the camera when Android asks.
-3. Point the camera at the QR code on the PC. The app pairs at once.
+![The Connect a phone page on the PC: two steps, the place where the code appears, New code and Done](images/windows-app-connect.png)
 
-If the phone is already paired with another PC, the app shows the details first and pairs only when you tap **Pair with this host**.
+*The page on the PC. The code is covered in this picture.*
 
-The app shows "Paired, reconnecting" and returns to Home. When the connection is up, the top of Home says how many hosts are online.
+![Connect your computer on the phone, with a Scan the code button and a No camera? Paste the code link](images/phone-connect-host.png)
 
-![Connect a host screen with a Scan QR code button and a No camera? Enter it by hand link](images/phone-connect-host.png)
+*The page on the phone.*
 
-*The Connect a host screen.*
+If the app is already set up with another computer, it shows the details first and connects only when you tap **Connect to this computer**. One phone uses one computer at a time.
+
+A code works once and for 5 minutes. If it has expired, press **New code** on the PC. Don't share a picture of it: whoever scans a fresh code can control the agents on your PC.
 
 ![Android asking whether CHERNOBYL may take pictures and record video, with While using the app, Only this time and Don't allow](images/phone-camera-permission.png)
 
-*The camera is used only to read the pairing QR code.*
+*The camera is used only to read the code.*
 
-![The QR scanner on its own full screen, with a square viewfinder and a Close scanner button](images/phone-scan-qr.png)
+## If it does not connect
 
-*The scanner. Fit the whole code inside the frame. (This capture comes from an emulator's test camera.)*
+On the PC's **Connect a phone** page, open **My phone doesn't connect**:
 
-### If you cannot scan
+- **Allow in Windows Firewall** lets the phone in on Private networks. Windows asks for administrator permission once.
+- **Open network settings** lets you check that your home network is set to Private. On a Public network Windows keeps the phone out.
 
-The companion prints a line that starts with `payload:` above the QR code. Copy everything after `payload:` (the part in curly brackets) to your phone, tap **No camera? Enter it by hand**, paste it into the box, and tap **Pair with this host**. The companion also prints only that line when the QR code would be too large, for example with several addresses.
-
-![The pasted pairing payload, blurred, with the host, device, endpoint and expiry time listed under it above the Pair with this host button](images/phone-pair-paste.png)
-
-*A pasted payload. The app lists every address it will connect to before you pair. The key in the payload is blurred here.*
-
-### A pairing link
-
-If a pairing payload reaches the app as a link (for example a QR code read by the system camera, or a shared link), the app opens this screen with the payload filled in and warns you that it came from another app. It never pairs on its own: you still tap **Pair with this host**. Only continue if you started the pairing yourself.
-
-![Pairing details with a yellow warning reading Opened from another app or link, only continue if you started this pairing](images/phone-pair-from-link.png)
-
-*A payload that arrived as a link carries a warning.*
-
-If the phone is already paired, the screen also says which host the new pairing replaces.
-
-![Pairing details with two warnings: This replaces your current host, and Opened from another app or link](images/phone-pair-replace.png)
-
-*Pairing again replaces the current host.*
-
-![Connect a host screen with a toast at the bottom reading Paired, reconnecting](images/phone-paired-toast.png)
-
-*After you tap Pair with this host.*
-
-## The access token
-
-The setup script turns on an access token, and every connection beyond loopback needs one. From version 0.1.3 the QR code brings it, so there is nothing to type.
-
-You type the token yourself only when the phone app or the companion is older than 0.1.3, or with the [Android 4.4 tablet client](Android-4.4-tablet-client). In the phone app:
-
-1. Open **Connect a host**, tap **No camera? Enter it by hand**, and paste the token into **Access token (optional)**. (Versions before 0.1.3 show the form right under the pairing box.)
-2. Scan or paste the pairing QR code. The token is saved with that pairing.
-
-Already paired without the token? Open the same form again, fill in **Name**, **Address** and the token, and tap **Connect host**: the app reconnects with it straight away.
-
-Version 0.1.0 of the app loses a token entered before pairing. Install the latest version instead.
-
-A token belongs to the PC it was entered for. Pairing a different PC deletes it, so the phone never sends one PC's token to another. To check it, open **Profile**, **Security & device**: **Host token** should say **Stored in keystore**.
-
-![The manual form on the Connect a host screen with Name, Address, a masked Access token field, Local and Remote type chips and a Connect host button](images/phone-connect-host-form.png)
-
-*The form for entering a host by hand. Its token field stores the access token in the keystore.*
-
-![Security and device settings showing the pairing with its device id and Host token: Stored in keystore](images/phone-settings-security-token.png)
-
-*Paired, with the token stored.*
+More help is in [Troubleshooting](Troubleshooting).
 
 ## Allow notifications
 
@@ -90,54 +45,47 @@ After the first connection Android asks whether CHERNOBYL may send notifications
 
 *Android 13 and later ask once.*
 
-## Check the pairing
+## If you cannot scan
 
-**Profile**, **Connected hosts** shows the paired host marked **Real**, its host id, this phone's device id, every address in dial order, and whether it is connected.
-
-![Connected hosts showing a Paired Host marked Real with its host id, device id, one endpoint and Connected, above the PC's host card](images/phone-settings-hosts-paired.png)
-
-*A paired host. "Real" means a desktop companion, not demo data.*
-
-![Security and device settings showing Pairing: Paired, the device id, Remove stored token and Unpair this host buttons, and the command to revoke this phone from the PC](images/phone-settings-security-paired.png)
-
-*Security & device names this phone's device id and the exact command to revoke it on the PC.*
-
-## Pair again or another phone
-
-Each phone needs its own QR code. On the PC, print a new one:
+The Windows app shows the code as a picture only. To get it as text, open PowerShell on the PC and run this with your PC's address on your Wi-Fi:
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --pair --endpoint ws://<your PC's LAN address>:8787
 ```
 
-If the companion is running, `--pair` asks it to create the offer, so you do not need to restart it. Add more `--endpoint` options for other addresses (see [Remote access](Remote-access)).
+Copy everything after `payload:` (the part in curly brackets) to your phone, tap **No camera? Paste the code**, paste it, and tap **Connect to this computer**.
 
-## Revoke a phone
+If a code reaches the app as a link, for example from the system camera, the app fills it in and warns you that it came from another app. It never connects by itself in that case. Only continue if you started it yourself.
 
-Revoke a phone from the PC if it is lost, or when you stop using it.
+## Check the connection
 
-1. List the paired phones:
+**Profile**, **Your computer** shows the connected computer, every address the phone tries, in order, and whether it is connected.
 
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --devices
-   ```
+## Remove a phone
 
-2. Revoke one by its device id (the phone shows its own id under **Profile**, **Security & device**):
+If a phone is lost, or you stop using it, open CHERNOBYL on the PC and press **Remove** next to it. Its connection closes at once and it cannot come back without a new code.
 
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --revoke <device-id>
-   ```
+If you set up with the script, list the phones and revoke one by its id:
 
-If the companion is running, the phone's live connection closes at once, and every later attempt from that phone is refused. A later `--restore` of an older backup keeps the revocation.
+```powershell
+& "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --devices
+& "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --revoke <device-id>
+```
 
-![PowerShell listing three paired devices with their pairing time and status, then revoking one, which terminated one live session](images/windows-companion-devices-revoke.png)
+The phone shows its own id under **Profile**, **Your computer**. Restoring an older backup later does not bring a removed phone back.
 
-*Listing devices and revoking one. The revoked phone's connection closes straight away.*
+## Disconnect on the phone
 
-![CHERNOBYL Home with a red status reading Access denied, re-pair this phone](images/phone-denied.png)
+**Profile**, **Security & device**, **Disconnect this computer** deletes the key from the phone, and the app goes back to demo data. This does not remove the phone on the PC. Do both if the phone should never connect again.
 
-*What a revoked phone shows. It stops trying until it is paired again.*
+## How pairing works
 
-## Unpair on the phone
+- The code carries the PC's addresses, an id for the PC and for this phone, a 256-bit key made for this one phone, and the access key.
+- When the phone connects, phone and PC prove to each other that they hold that key. The first connection then replaces it with a new one, so the same code is refused if anyone tries it again.
+- From then on every message is encrypted end to end. The key stays in the Android Keystore on the phone and is protected by Windows on the PC.
 
-**Profile**, **Security & device**, **Unpair this host** deletes the pairing key and token from the phone. The app then falls back to demo data. To pair again you need a new QR code from the PC. Unpairing on the phone does not revoke the phone on the PC; do both if the phone should never connect again.
+## The access key
+
+The access key (the `HOST_TOKEN` variable on the PC) lets a connection in. The code brings it, so there is nothing to type. You enter it yourself only with the [Android 4.4 tablet client](Android-4.4-tablet-client), or when the companion is older than 0.1.3.
+
+A key belongs to the computer it came from. Connecting to a different computer deletes it, so the phone never sends one computer's key to another. **Profile**, **Security & device** shows whether it is stored.

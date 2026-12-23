@@ -1,12 +1,12 @@
 # Using demo mode
 
-Demo mode shows the whole app with sample data and no PC, so you can look around before you install the companion. Nothing runs on any machine: there are no real agents, no shell and no sign-in check.
+Demo mode shows the whole app with sample data and no PC, so you can look around before you set up your PC. Nothing runs on any machine: there are no real agents, no shell and no sign-in check.
 
 Every screen in demo mode carries a black **Simulation** badge at the top, and every sample host, agent, session and approval is marked **Simulated**, so demo data is never mistaken for a real agent.
 
 ## Start the demo
 
-On the welcome screen, tap **Explore the demo (Simulation)**.
+On the welcome screen, tap **Try the demo**.
 
 ![CHERNOBYL Home in demo mode with a Simulation badge, 2 hosts online, and overview cards for connected hosts, active agents, running sessions and pending approvals](images/phone-demo-home.png)
 
@@ -31,7 +31,7 @@ On the welcome screen, tap **Explore the demo (Simulation)**.
 
 ## The companion's own demo data
 
-The companion can serve demo data too. Its default settings (when you start it without the setup script) include a demo adapter, and a paired phone then shows those sample hosts, agents and sessions marked **Simulated**, with a note at the top of the tablet client's Home. The setup script turns that adapter off. Demo data is also hidden while a real agent is attached, so it never sits beside live sessions.
+The companion can serve demo data too. Its default settings (when you start the command-line companion without the setup script) include a demo adapter, and a paired phone then shows those sample hosts, agents and sessions marked **Simulated**, with a note at the top of the tablet client's Home. The Windows app and the setup script turn that adapter off. Demo data is also hidden while a real agent is attached, so it never sits beside live sessions.
 
 ![Home on a phone paired with a companion that serves its demo data: Simulation badge, 2 hosts online, 3 running sessions, 2 pending approvals](images/phone-companion-demo-home.png)
 
@@ -43,7 +43,7 @@ The companion can serve demo data too. Its default settings (when you start it w
 
 ## Leave demo mode
 
-- To pair with your PC, open **Profile**, **Connected hosts**, **Connect a host**, or **Sign Out** and choose **Pair with a host** on the welcome screen. See [Pairing](Pairing).
+- To connect your PC, open **Profile**, **Your computer**, **Connect your computer**, or **Sign Out** and choose **Connect your computer** on the welcome screen. See [Pairing](Pairing).
 - **Sign Out** only returns you to the welcome screen. It does not cancel anything the PC is doing.
 
 ![A confirmation dialog: Sign out of this device? with a note that in-flight commands are not cancelled by signing out, and Sign Out and Cancel buttons](images/phone-sign-out.png)

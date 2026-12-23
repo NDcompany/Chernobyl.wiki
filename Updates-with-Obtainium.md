@@ -20,7 +20,7 @@ Each release carries two APK files:
 
 | File | For |
 | --- | --- |
-| `chernobyl-0.1.3-android.apk` | Phones on Android 7.0 or later (app ID `in.ndcompany.chernobyl`) |
+| `chernobyl-0.2.0-android.apk` | Phones on Android 7.0 or later (app ID `in.ndcompany.chernobyl`) |
 | `chernobyl-kitkat-0.2.0-android4.4.apk` | Android 4.4 tablets (app ID `in.ndcompany.chernobyl.kitkat`) |
 
 If Obtainium asks which APK to install, pick the one for your device. The version numbers in the file names change with each release.
@@ -33,4 +33,4 @@ If Obtainium asks which APK to install, pick the one for your device. The versio
 
 ## Update the Windows companion
 
-Obtainium only covers the Android apps. For the PC, see [Install the companion](Install-the-companion#update-the-companion).
+Obtainium only covers the Android apps. For the PC, see [Install CHERNOBYL on your PC](Install-the-companion#update-the-companion).

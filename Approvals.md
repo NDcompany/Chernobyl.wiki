@@ -79,7 +79,7 @@ Claude Code sessions you start yourself in a terminal or VS Code can ask your ph
 & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --install-hooks
 ```
 
-or pass `-PhoneApprovals` to the setup script. The hook is added to `%USERPROFILE%\.claude\settings.json`, after a backup to `settings.json.chernobyl-backup`.
+or tick **When Claude Code on this PC asks for permission, ask my phone too** in the Windows app, or pass `-PhoneApprovals` to the setup script. The hook is added to `%USERPROFILE%\.claude\settings.json`, after a backup to `settings.json.chernobyl-backup`.
 
 - The phone gets **Allow** or **Deny** for those prompts while it is connected, for sessions in your allow-listed folders.
 - If the phone does not answer within **120 seconds**, or no phone is connected, the PC asks as usual. `--install-hooks --timeout <seconds>` changes the wait.

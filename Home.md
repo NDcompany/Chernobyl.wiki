@@ -2,24 +2,25 @@
 
 CHERNOBYL is a free, open-source Android app to watch, steer and approve the AI coding agents running on your Windows PC: Claude Code, Codex, OpenCode and Google Antigravity.
 
-The phone talks to a small companion program on your own PC. There is no cloud server, account or relay in between, and everything after pairing is encrypted end to end. When an agent stops to ask whether it may run a command or edit a file, the request appears on your phone with the exact command and its risk, and you approve or reject it there. The PC enforces every decision.
+The phone talks to the CHERNOBYL app on your own PC. There is no cloud server, account or relay in between, and everything after pairing is encrypted end to end. When an agent stops to ask whether it may run a command or edit a file, the request appears on your phone with the exact command and its risk, and you approve or reject it there. The PC enforces every decision.
 
-![CHERNOBYL welcome screen with Pair with a host and Explore the demo (Simulation) buttons](images/phone-welcome.png)
+![The CHERNOBYL window on the PC: Ready, a Connect a phone button, one phone and the Away from home line](images/windows-app-home.png)
 
-*The first screen: pair with your PC, or explore the demo. No account.*
+*CHERNOBYL on the PC.*
 
 ## What you need
 
 - An Android phone on Android 7.0 or later, or an Android 4.4 tablet for the separate tablet client.
 - A Windows PC with at least one agent installed and signed in: Claude Code, Codex, OpenCode or Antigravity.
-- Your phone and PC on the same network, or a tunnel or Tailscale for away from home.
+- Your phone and PC on the same Wi-Fi. Away from home you also need your own ngrok address or Tailscale for now.
 
 ## Get started
 
-1. [Install the app](Install-the-app) on your phone.
-2. [Check the downloads](Checking-downloads) against the published checksums.
-3. [Install the companion](Install-the-companion) on your PC with the setup script.
-4. [Pair](Pairing) the phone with the QR code the companion prints.
+1. [Install CHERNOBYL on your PC](Install-the-companion): run `CHERNOBYL-Setup.exe` and choose your folders.
+2. [Install the app](Install-the-app) on your phone.
+3. [Scan the code](Pairing) that the PC shows. You do this once.
+
+You can [check the downloads](Checking-downloads) against the published checksums first.
 
 Want to look around first? [Use demo mode](Using-demo-mode): no PC needed.
 
@@ -49,10 +50,11 @@ Everything is on the [latest release](https://github.com/NDcompany/Chernobyl/rel
 
 | File | What it is |
 | --- | --- |
-| `chernobyl-0.1.3-android.apk` | The phone app, Android 7.0 or later |
+| `CHERNOBYL-Setup.exe` | The Windows app, Windows 10 or 11 |
+| `chernobyl-0.2.0-android.apk` | The phone app, Android 7.0 or later |
 | `chernobyl-kitkat-0.2.0-android4.4.apk` | The tablet client, Android 4.4 |
-| `chernobyl-companion-0.1.3-windows-x64.exe` | The Windows companion |
-| `SHA256SUMS.txt` | Checksums of the three files |
+| `chernobyl-companion-0.2.0-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
+| `SHA256SUMS.txt` | Checksums of the other files |
 
 CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droid or IzzyOnDroid.
 
@@ -61,6 +63,6 @@ CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droi
 - CHERNOBYL is an independent project, not made by or affiliated with Anthropic, OpenAI or Google.
 - The app has been tested on emulators, not yet on a physical phone.
 - No independent security assessment has been done yet.
-- The Windows companion is not code-signed, so Windows SmartScreen warns before the first run.
+- The Windows app is not code-signed, so Windows SmartScreen warns before the first run.
 
-About the screenshots: every agent, session and approval shown in this guide is demo data or a sample project made for the guide. Nothing comes from a real project.
+About the screenshots: every agent, session and approval shown in this guide is demo data or a sample project made for the guide. Nothing comes from a real project. Version 0.2.0 renamed several buttons and screens, so some pictures still show the older words. The text uses the new ones.

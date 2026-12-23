@@ -44,7 +44,7 @@ The status at the top of Home tells you where the connection stands.
 
 ![Home with a red status reading Access denied, re-pair this phone](images/phone-denied.png)
 
-*Access denied: the app stops trying until you act. See [Troubleshooting](Troubleshooting).*
+*Not allowed (called Access denied before 0.2.0): the app stops trying until you act. See [Troubleshooting](Troubleshooting).*
 
 ## Tablet client
 

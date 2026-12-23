@@ -38,11 +38,11 @@ The **Profile** tab leads to every settings section.
 
 | Section | What it holds |
 | --- | --- |
-| Connected hosts | The paired host and its addresses, and every host the companion reports |
+| Your computer | The connected computer and its addresses, and every computer it reports |
 | Agent integrations | Which kinds of agent can be picked for a new task |
 | Notification settings | Push notifications, approval alerts and session-finished alerts |
 | Appearance | The theme (monochrome, light, fixed) and Reduce motion |
-| Security & device | Pairing and token status, Remove stored token, Unpair this host |
+| Security & device | Whether a computer is connected and the access key is stored, Remove the access key, Disconnect this computer |
 | Audit history | Your approval decisions |
 
 ![Agent integrations with switches for Claude Code, OpenCode, Codex, Antigravity, Browser automation, Local agent and Custom agent](images/phone-settings-integrations.png)
@@ -55,7 +55,7 @@ The **Profile** tab leads to every settings section.
 
 ![Connected hosts in demo mode: three simulated hosts with addresses, platform and status, and a Connect a host button](images/phone-settings-hosts-demo.png)
 
-*Connected hosts in demo mode.*
+*Your computer in demo mode (an older picture, when it was called Connected hosts).*
 
 ![Security and device settings when not paired: This device active, Pairing not paired, Host token not stored](images/phone-settings-security-unpaired.png)
 

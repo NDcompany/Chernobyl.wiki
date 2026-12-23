@@ -1,6 +1,6 @@
 # Remote access
 
-CHERNOBYL has no cloud relay. Your phone connects straight to the companion on your PC, so you choose how it gets there: your home Wi-Fi, a private network such as Tailscale, or a tunnel you run yourself.
+CHERNOBYL has no cloud relay. Your phone connects straight to your PC, so you choose how it gets there: your home Wi-Fi, a private network such as Tailscale, or a tunnel you run yourself.
 
 Security comes from pairing, not from the network. After pairing, every message between phone and PC is encrypted end to end with a key only those two hold. A router, VPN relay or tunnel in between sees encrypted messages, their timing and their size, but not their content.
 
@@ -12,7 +12,7 @@ Security comes from pairing, not from the network. After pairing, every message 
 
 ## At home: same Wi-Fi
 
-This is what [the setup script](Install-the-companion) sets up for you. To do it by hand:
+The [Windows app](Install-the-companion) and [the setup script](Set-up-with-the-script) both set this up for you. To do it by hand with the command-line companion:
 
 1. Start the companion on all interfaces with a token:
 
@@ -29,6 +29,19 @@ This is what [the setup script](Install-the-companion) sets up for you. To do it
    If the companion is already running, `--pair` asks it to create the offer, so you do not need to restart it.
 
 3. On the phone, pair as described in [Pairing](Pairing).
+
+## Away from home: ngrok in the Windows app
+
+You need your own free ngrok account for this.
+
+1. Sign up at ngrok.com, install the ngrok program on your PC and sign in to it.
+2. In CHERNOBYL on the PC, open **Settings**, then **I have my own ngrok address**, and enter the address ngrok gave you, such as `my-name.ngrok-free.app`. Press **Save**.
+3. **Away from home** in the CHERNOBYL window should now say "Working".
+4. Press **Connect a phone** and scan the new code. The code now holds both addresses. A phone you connected before does not know the new one until it scans again.
+
+CHERNOBYL starts ngrok for you and keeps it running. ngrok sees encrypted messages, not their content.
+
+The sections below are for the command-line companion.
 
 ## Away from home: Tailscale
 
@@ -73,7 +86,7 @@ A tunnel or reverse proxy gives you a public `wss://` address that forwards to t
 - `-TunnelUrl wss://host` adds your tunnel as a second address in the QR, turns on `requireE2e`, and checks that the tunnel reaches the companion.
 - `-NgrokDomain <name>.ngrok-free.dev` runs `ngrok http <port> --url <domain>` hidden, now and at every login, and sets `-TunnelUrl` for you. Run `ngrok config add-authtoken` once yourself first; the script never handles your ngrok token. Use `-Ngrok <path>` if `ngrok.exe` is not at `C:\ngrok\ngrok.exe`.
 
-See [Install the companion](Install-the-companion).
+See [Set up with the script](Set-up-with-the-script).
 
 ## More than one address in one QR
 
@@ -92,15 +105,15 @@ If the addresses make the payload too long for a terminal QR code, the companion
 - Always set a token of at least 32 characters for anything beyond loopback.
 - Limit the firewall rule for port 8787 to your private network or your Tailscale interface. The setup script adds a rule for Private networks only. The diagnostics port (9487) only ever listens on `127.0.0.1`.
 - Browsers cannot connect: a WebSocket request that carries a browser `Origin` header is refused.
-- Revoke a lost phone at once: see [Pairing](Pairing#revoke-a-phone).
+- Revoke a lost phone at once: see [Pairing](Pairing#remove-a-phone).
 
-## Reconnecting or denied
+## Reconnecting or not allowed
 
 The app shows two different states when it loses the companion.
 
 | State | What the app does | Usual causes |
 | --- | --- | --- |
 | **Reconnecting** | Retries on its own, working through the addresses in the QR. Commands you sent wait and are sent again once it reconnects. | A Wi-Fi drop, switching networks, the companion restarting, or missed heartbeats. |
-| **Denied** | Stops trying until you act. | Wrong or missing token, a revoked phone, an expired or already used pairing, a version mismatch. |
+| **Not allowed** | Stops trying until you act. | Wrong or missing token, a revoked phone, an expired or already used pairing, a version mismatch. |
 
-What to do for each Denied reason is in [Troubleshooting](Troubleshooting).
+What to do for each reason is in [Troubleshooting](Troubleshooting).

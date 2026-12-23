@@ -1,28 +1,42 @@
 # Troubleshooting
 
-## The phone shows "Reconnecting"
+## The phone says "Can't reach your computer" or "Reconnecting"
 
-The app lost the companion and is retrying on its own, through every address in the pairing. Commands you sent wait and are sent again once it reconnects.
+The app keeps trying by itself. Commands you sent wait and are sent again once it reconnects.
 
-- Check that the PC is on and the companion is running. On the PC, `http://127.0.0.1:9487/health` answers while it runs.
-- Check that the phone is on the same network as the address in the pairing, or that your tunnel or Tailscale is up.
-- Restarting the companion is fine: the phone reconnects and gets a full update.
+![The phone's Home screen saying Can't reach your computer, with what to check](images/phone-cant-reach.png)
 
-## The phone shows "Access denied, re-pair this phone"
+*After about 15 seconds without an answer, the app says what to check.*
 
-The app stopped trying because the companion refused it. Common causes:
+- Is the PC on, awake and online? In CHERNOBYL's **Settings** on the PC you can keep it from going to sleep.
+- Is CHERNOBYL open on the PC? Look for its icon next to the clock, or open it from the Start menu.
+- Is the phone on the same Wi-Fi? Away from home, the **Away from home** line in the PC window must say "Working".
+- Have you signed in to Windows since the last restart? CHERNOBYL starts after you sign in.
+
+## The phone says "Not allowed. Scan a new code"
+
+The app stopped trying because the PC refused it.
 
 | Cause | Fix |
 | --- | --- |
-| No access token stored on the phone, or the wrong one (close code 4001) | Enter the token with **Connect host**: see [Pairing](Pairing#enter-the-access-token) (app 0.1.0 also needs a restart after it; later versions reconnect at once). Check **Profile**, **Security & device**: **Host token** should say **Stored in keystore**. |
-| The phone was revoked on the PC (4003) | Pair again with a new QR code, if the phone should have access. |
-| The pairing offer had expired (over 5 minutes) or was already used | Print a new QR code with `--pair` and pair again. |
-| The PC's companion was reinstalled or its data folder deleted | Pair again. |
-| App and companion speak different protocol versions (4002) | Update both to the latest release. |
+| The code had expired (5 minutes) or was already used | Press **New code** on the PC and scan again. |
+| The phone was removed on the PC (4003) | Connect it again with a new code, if it should have access. |
+| CHERNOBYL was removed from the PC with its data, or moved to a new PC | Connect again with a new code. |
+| The access key was replaced, or is missing on the phone (4001) | Connect again with a new code. The code brings the key. |
+| Phone app and PC speak different versions (4002) | Update both to the latest release. |
+
+## The Windows app says something is wrong
+
+- **"CHERNOBYL can't start"**: the text under it says why. If another program uses the same port or another copy is still running, restart the PC.
+- **"No agent found"**: install Claude Code, Codex or Antigravity on this PC, sign in once, and open CHERNOBYL again.
+- **"That is a whole drive"** or **"That is your whole user folder"**: pick a project folder inside it.
+- **"The ngrok program is not on this PC"**: install ngrok and sign in to it, or leave the address empty.
+- **Away from home: "Not working right now"**: check that ngrok is signed in and that the address is yours.
 
 ## "Connection refused" from the phone
 
-- The companion listens on loopback only unless told otherwise. For a phone on your network it must listen on your LAN: the setup script does this (`bind` `0.0.0.0`). By hand: `--bind 0.0.0.0 --endpoint ws://<lan-ip>:8787`.
+- With the Windows app, open **Connect a phone**, **My phone doesn't connect**, and press **Allow in Windows Firewall**.
+- The command-line companion listens on loopback only unless told otherwise. For a phone on your network it must listen on your LAN: the setup script does this (`bind` `0.0.0.0`). By hand: `--bind 0.0.0.0 --endpoint ws://<lan-ip>:8787`.
 - A non-loopback bind **requires** a token; the companion refuses to start without one, and the token must be at least 32 characters.
 - Windows Firewall may block port 8787. The setup script adds a rule when run as administrator. Otherwise, in an administrator PowerShell:
 
@@ -38,7 +52,7 @@ Beyond loopback a token alone is not enough: the phone must complete the encrypt
 
 ## Windows says "Windows protected your PC"
 
-The companion is not code-signed, so SmartScreen warns on first run. [Check the checksum](Checking-downloads), then click **More info** and **Run anyway**, or unblock the file in its Properties.
+The file is not code-signed, so SmartScreen warns on first run. [Check the checksum](Checking-downloads), then click **More info** and **Run anyway**, or unblock the file in its Properties.
 
 ## The setup script fails
 
@@ -79,7 +93,7 @@ Older autostart entries did this. Run `--install-autostart` again: it now starts
 
 ## Move to a new PC
 
-A backup restored on another PC cannot use the old pairing keys, because Windows protects them for that PC and user. Install the companion on the new PC and pair the phone again.
+A backup restored on another PC cannot use the old pairing keys, because Windows protects them for that PC and user. Install CHERNOBYL on the new PC and connect the phone again.
 
 ## Still stuck
 

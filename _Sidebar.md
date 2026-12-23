@@ -3,7 +3,7 @@
 **Get started**
 
 - [Install the app](Install-the-app)
-- [Install the companion](Install-the-companion)
+- [Install on your PC](Install-the-companion)
 - [Pairing](Pairing)
 - [Using demo mode](Using-demo-mode)
 
@@ -15,6 +15,7 @@
 - [Notifications and background](Notifications-and-background)
 - [Remote access](Remote-access)
 - [Android 4.4 tablet client](Android-4.4-tablet-client)
+- [Set up with the script](Set-up-with-the-script)
 
 **Keep it safe**
 
