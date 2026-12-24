@@ -36,6 +36,20 @@ Tap a request to see it in full: why the agent asks, the exact command, the fold
 
 *A confirmation after you decide.*
 
+## Stop asking in one session
+
+From version 0.3.1 you can let one session run without asking you. Open the session, tap the three dots and turn on **Approve everything in this session**, or tap **Stop asking in this session** on a request. The app asks you to confirm.
+
+- **It covers that session only**, and it is off until you turn it on. While it is on, the session's header says "approving everything". You turn it off in the same menu.
+- **It stays on until you turn it off**, also after the PC restarts and while your phone is offline.
+- **The agent can then do anything it could do after your tap**, such as deleting files or pushing code. Use it for work you would have said yes to anyway.
+- **Questions and plans still come to you**, and so does a request that only offers a permanent rule.
+- Each request is approved once and recorded on the PC. No rule is saved, and no permission mode or settings file is changed.
+- It also works for Claude Code sessions in a terminal or VS Code on the PC, when the approval hook below is installed.
+- An agent that another agent starts, for example `agy` run by Claude, still follows its own settings and may refuse a command by itself.
+
+Both the phone app and the Windows app must be 0.3.1 or newer. It has been tested with Claude Code, not yet with Codex, OpenCode or Antigravity.
+
 ## Approvals inside a live conversation
 
 In a live Claude Code, Codex, OpenCode or Antigravity conversation, the request appears inside the tool card, with the agent's own options. **Allow** and **Deny** are always there; **More** shows the rest.
@@ -82,7 +96,7 @@ Claude Code sessions you start yourself in a terminal or VS Code can ask your ph
 or tick **When Claude Code on this PC asks for permission, ask my phone too** in the Windows app, or pass `-PhoneApprovals` to the setup script. The hook is added to `%USERPROFILE%\.claude\settings.json`, after a backup to `settings.json.chernobyl-backup`.
 
 - The phone gets **Allow** or **Deny** for those prompts while it is connected, for sessions in your allow-listed folders.
-- If the phone does not answer within **120 seconds**, or no phone is connected, the PC asks as usual. `--install-hooks --timeout <seconds>` changes the wait.
+- If the phone does not answer within **120 seconds**, or no phone is connected, the PC asks as usual, unless you turned on [Approve everything](#stop-asking-in-one-session) for that session. `--install-hooks --timeout <seconds>` changes the wait.
 - Questions and plan approvals of PC sessions stay on the PC.
 
 To remove the hook:

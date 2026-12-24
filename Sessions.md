@@ -38,7 +38,7 @@ A session is one agent working on one task in one folder on your PC. From the ph
 
 1. Tap **New task** on the Sessions or Agents screen, or **Start Session** on an agent.
 2. Pick the agent.
-3. Give the task a title and write the first message. It is sent to the agent as soon as the session starts.
+3. Write the first message. It is sent to the agent as soon as the session starts. The name is optional.
 4. For a live agent, pick the workspace (one of the folders you allow-listed on the PC) and, where offered, the model.
 5. Tap **Start session**.
 
@@ -54,10 +54,11 @@ For Claude Code, Codex, OpenCode and Antigravity sessions, the session screen is
 
 *The agent's plan and reasoning as it works (demo data).*
 
-At the top of the conversation are chips for the session's settings. Which ones appear depends on the agent:
+The session has one row at the top. The three dots open its menu, with **Files**, **Changes** and the session's settings. What you find there depends on the agent:
 
 - **MCP** shows how many MCP servers are connected. Tap it to see them, sign in, or reconnect one. Adding or removing servers stays on the PC.
 - **Permission mode** switches between **Ask before edits**, **Accept edits** (file edits apply without asking; commands still ask) and **Plan** (read and plan only until you approve the plan). Modes that bypass permissions are never offered.
+- **Approve everything in this session** stops the approval requests for this session. See [Approvals](Approvals#stop-asking-in-one-session).
 - **Model**, **context** use, **rename** and **End session**, where the agent supports them.
 
 ![A bottom sheet titled Permission mode with Ask before edits, Accept edits and Plan, each with a one-line description](images/phone-permission-mode.png)
@@ -70,14 +71,14 @@ At the top of the conversation are chips for the session's settings. Which ones 
 
 ### Send, stop and end
 
-- Type in the message box and tap **Send**. A message sent while the agent is working joins the current turn (or, for OpenCode, runs as its own turn afterwards).
+- Type in the message box and tap **Send**. The box is one line and grows as you write, up to five lines. A message sent while the agent is working joins the current turn (or, for OpenCode, runs as its own turn afterwards).
 - You can attach photos from the camera and run the agent's slash commands, where the agent supports them.
 - **Stop** interrupts the current turn. The session stays open for your next message.
 - **End session** ends it (asks first). Not every agent can be ended from the phone.
 
 ### Sessions started on the PC
 
-With Claude Code workspaces configured, the phone also lists the newest Claude Code sessions in those folders, including ones you started in a terminal or VS Code. A session that is running on the PC right now shows **Live on PC** and streams as it runs. Sending from the phone forks it into a new session; the PC session is not touched. Codex threads in your workspaces, including the Codex app's, are listed the same way, and Antigravity's history comes from agy's own list.
+With Claude Code workspaces configured, the phone also lists the newest Claude Code sessions in those folders, including ones you started in a terminal or VS Code. A session that is running on the PC right now shows **Live on PC** and streams as it runs. Your message goes into that same session: if the PC is still working, it waits until the turn ends, and the phone shows it as waiting. The open window on the PC does not show what you wrote from the phone, but Claude is told about it with your next message there. For a session of another agent that is open on the PC, the phone offers to continue in a copy instead. Codex threads in your workspaces, including the Codex app's, are listed the same way, and Antigravity's history comes from agy's own list.
 
 To answer the permission prompts of terminal and VS Code sessions from the phone as well, see [Approvals](Approvals#approvals-for-claude-code-sessions-started-on-the-pc).
 

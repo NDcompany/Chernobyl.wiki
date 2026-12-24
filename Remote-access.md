@@ -1,8 +1,8 @@
 # Remote access
 
-CHERNOBYL has no cloud relay. Your phone connects straight to your PC, so you choose how it gets there: your home Wi-Fi, a private network such as Tailscale, or a tunnel you run yourself.
+CHERNOBYL has no cloud relay of its own. You choose how your phone reaches your PC: your home Wi-Fi, the Tor network, a private network such as Tailscale, or a tunnel you run yourself.
 
-Security comes from pairing, not from the network. After pairing, every message between phone and PC is encrypted end to end with a key only those two hold. A router, VPN relay or tunnel in between sees encrypted messages, their timing and their size, but not their content.
+Security comes from pairing, not from the network. After pairing, every message between phone and PC is encrypted end to end with a key only those two hold. A router, Tor relay, VPN relay or tunnel in between sees encrypted messages, their timing and their size, but not their content.
 
 ## What protects what
 
@@ -29,6 +29,17 @@ The [Windows app](Install-the-companion) and [the setup script](Set-up-with-the-
    If the companion is already running, `--pair` asks it to create the offer, so you do not need to restart it.
 
 3. On the phone, pair as described in [Pairing](Pairing).
+
+## Away from home: the switch in the Windows app
+
+This is the easy way. It needs no account, no router settings and no payment. It is off until you turn it on.
+
+1. In CHERNOBYL on the PC, open **Settings** and turn on **Use it away from home**. Press **Save**.
+2. Press **Connect a phone** and scan the new code. A phone you connected before does not know the new way until it scans again.
+
+Your phone still tries your home network first. When nothing nearer answers, it finds your PC over the Tor network. The first connection can take up to half a minute, and messages arrive with some delay. It does not work on networks that block Tor.
+
+The Tor relays pass on encrypted data and cannot read it. The first relay sees your internet address and that you use Tor. Your internet provider can see that you use Tor too, and some countries restrict that.
 
 ## Away from home: ngrok in the Windows app
 

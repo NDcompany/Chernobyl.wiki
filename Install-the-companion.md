@@ -33,6 +33,7 @@ The options:
 | Keep this PC awake while CHERNOBYL is on | The PC does not go to sleep by itself, so your phone can reach it. The screen can still turn off. Closing the lid or choosing Sleep still puts it to sleep. |
 | Start CHERNOBYL when I sign in to Windows | It is ready after a restart, once you have signed in. |
 | When Claude Code on this PC asks for permission, ask my phone too | Sessions you start in a terminal or VS Code ask your phone as well. See [Approvals](Approvals#approvals-for-claude-code-sessions-started-on-the-pc). |
+| Use it away from home | Your phone finds this PC over the Tor network. Off until you turn it on. See [Remote access](Remote-access#away-from-home-the-switch-in-the-windows-app). |
 | I have my own ngrok address | For use away from home. See [Remote access](Remote-access#away-from-home-ngrok-in-the-windows-app). |
 
 Press **Continue**.

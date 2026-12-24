@@ -51,9 +51,9 @@ Everything is on the [latest release](https://github.com/NDcompany/Chernobyl/rel
 | File | What it is |
 | --- | --- |
 | `CHERNOBYL-Setup.exe` | The Windows app, Windows 10 or 11 |
-| `chernobyl-0.2.0-android.apk` | The phone app, Android 7.0 or later |
-| `chernobyl-kitkat-0.2.0-android4.4.apk` | The tablet client, Android 4.4 |
-| `chernobyl-companion-0.2.0-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
+| `chernobyl-0.3.1-android.apk` | The phone app, Android 7.0 or later |
+| `chernobyl-kitkat-0.3.1-android4.4.apk` | The tablet client, Android 4.4 |
+| `chernobyl-companion-0.3.1-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
 | `SHA256SUMS.txt` | Checksums of the other files |
 
 CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droid or IzzyOnDroid.
@@ -61,8 +61,8 @@ CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droi
 ## Good to know
 
 - CHERNOBYL is an independent project, not made by or affiliated with Anthropic, OpenAI or Google.
-- The app has been tested on emulators, not yet on a physical phone.
+- The app is tested on emulators and is in use on one physical Android phone. Other phones have not been tested.
 - No independent security assessment has been done yet.
 - The Windows app is not code-signed, so Windows SmartScreen warns before the first run.
 
-About the screenshots: every agent, session and approval shown in this guide is demo data or a sample project made for the guide. Nothing comes from a real project. Version 0.2.0 renamed several buttons and screens, so some pictures still show the older words. The text uses the new ones.
+About the screenshots: every agent, session and approval shown in this guide is demo data or a sample project made for the guide. Nothing comes from a real project. Versions 0.2.0 and 0.3.1 renamed several buttons and made the headers and the message box smaller, so some pictures still show the older look. The text describes 0.3.1.

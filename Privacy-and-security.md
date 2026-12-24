@@ -1,6 +1,6 @@
 # Privacy and security
 
-CHERNOBYL is local-only. There is no CHERNOBYL cloud, account, relay, hosted database, analytics, crash reporting or telemetry. Data moves only between your PC and your paired phone, over a connection that is end-to-end encrypted after pairing. Nothing is sent to N&D Co., because there is no server to send it to.
+CHERNOBYL is local-only. There is no CHERNOBYL cloud, account, relay, hosted database, analytics, crash reporting or telemetry. Data moves only between your PC and your paired phone, over a connection that is end-to-end encrypted after pairing. Away from home that connection can pass through a service you switched on yourself, such as the Tor network or ngrok, which carries it but cannot read it. See [Remote access](Remote-access). Nothing is sent to N&D Co., because there is no server to send it to.
 
 The agents you connect still send your prompts to their own providers under those providers' terms, as they do when you use them at the desk: Anthropic for Claude Code, OpenAI for Codex, Google for Antigravity. Each agent keeps its own data under its own policy.
 

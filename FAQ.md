@@ -26,7 +26,7 @@ No. Data moves only between your phone and your PC, encrypted end to end after p
 
 ## Can I use it away from home?
 
-Yes, with your own free ngrok address, which you enter in the Windows app, or through Tailscale or another tunnel you run yourself. A way that needs no account is being worked on. See [Remote access](Remote-access).
+Yes. Turn on **Use it away from home** in the Windows app and scan a new code. It needs no account and uses the Tor network, so it is slower than Wi-Fi. Your own ngrok address, Tailscale or another tunnel works too. See [Remote access](Remote-access).
 
 ## Can someone who steals my token run commands?
 
