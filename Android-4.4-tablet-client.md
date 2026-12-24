@@ -8,9 +8,9 @@ The screenshots on this page come from an Android 4.4 emulator paired with a com
 
 ## Install
 
-1. Download `chernobyl-kitkat-0.3.1-android4.4.apk` from the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest) (app ID `in.ndcompany.chernobyl.kitkat`). [Check it](Checking-downloads) if you like.
+1. Download `chernobyl-kitkat-0.3.2-android4.4.apk` from the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest) (app ID `in.ndcompany.chernobyl.kitkat`). [Check it](Checking-downloads) if you like.
 2. On the tablet, open **Settings**, **Security** and turn on **Unknown sources**.
-3. Copy the APK to the tablet over USB and open it in a file manager, or install it from a PC with `adb install chernobyl-kitkat-0.3.1-android4.4.apk`.
+3. Copy the APK to the tablet over USB and open it in a file manager, or install it from a PC with `adb install chernobyl-kitkat-0.3.2-android4.4.apk`.
 4. Open **CHERNOBYL**. It starts on **Pair**.
 
 ## Pair

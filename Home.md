@@ -51,9 +51,9 @@ Everything is on the [latest release](https://github.com/NDcompany/Chernobyl/rel
 | File | What it is |
 | --- | --- |
 | `CHERNOBYL-Setup.exe` | The Windows app, Windows 10 or 11 |
-| `chernobyl-0.3.1-android.apk` | The phone app, Android 7.0 or later |
-| `chernobyl-kitkat-0.3.1-android4.4.apk` | The tablet client, Android 4.4 |
-| `chernobyl-companion-0.3.1-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
+| `chernobyl-0.3.2-android.apk` | The phone app, Android 7.0 or later |
+| `chernobyl-kitkat-0.3.2-android4.4.apk` | The tablet client, Android 4.4 |
+| `chernobyl-companion-0.3.2-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
 | `SHA256SUMS.txt` | Checksums of the other files |
 
 CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droid or IzzyOnDroid.

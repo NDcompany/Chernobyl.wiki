@@ -16,7 +16,7 @@ You need:
 
 From the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest), download:
 
-- `chernobyl-companion-0.3.1-windows-x64.exe` (the companion)
+- `chernobyl-companion-0.3.2-windows-x64.exe` (the companion)
 - `SHA256SUMS.txt`
 - **Source code (zip)**, which contains the setup script `scripts\setup-windows.ps1`
 
@@ -33,7 +33,7 @@ cargo build --release --manifest-path services/companion-rs/Cargo.toml
 Extract the source zip, open PowerShell in that folder and run the script with your project folders. Point `-Exe` at the companion you downloaded:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.3.1-windows-x64.exe"
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.3.2-windows-x64.exe"
 ```
 
 If you built the companion yourself, leave out `-Exe`: the script uses `services\companion-rs\target\release\chernobyl-companion.exe` by default.

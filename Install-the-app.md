@@ -7,7 +7,7 @@ CHERNOBYL is not on Google Play. You install it from GitHub, and you can keep it
 ## 1. Download the APK
 
 1. On your phone, open the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest).
-2. Download `chernobyl-0.3.1-android.apk` (the version number changes with each release).
+2. Download `chernobyl-0.3.2-android.apk` (the version number changes with each release).
 3. If you want to check the file first, see [Checking downloads](Checking-downloads).
 
 ## 2. Install it

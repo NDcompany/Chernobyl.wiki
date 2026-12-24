@@ -20,8 +20,8 @@ Each release carries two APK files:
 
 | File | For |
 | --- | --- |
-| `chernobyl-0.3.1-android.apk` | Phones on Android 7.0 or later (app ID `in.ndcompany.chernobyl`) |
-| `chernobyl-kitkat-0.3.1-android4.4.apk` | Android 4.4 tablets (app ID `in.ndcompany.chernobyl.kitkat`) |
+| `chernobyl-0.3.2-android.apk` | Phones on Android 7.0 or later (app ID `in.ndcompany.chernobyl`) |
+| `chernobyl-kitkat-0.3.2-android4.4.apk` | Android 4.4 tablets (app ID `in.ndcompany.chernobyl.kitkat`) |
 
 If Obtainium asks which APK to install, pick the one for your device. The version numbers in the file names change with each release.
 

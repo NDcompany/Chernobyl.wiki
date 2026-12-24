@@ -38,9 +38,9 @@ Tap a request to see it in full: why the agent asks, the exact command, the fold
 
 ## Stop asking in one session
 
-From version 0.3.1 you can let one session run without asking you. Open the session, tap the three dots and turn on **Approve everything in this session**, or tap **Stop asking in this session** on a request. The app asks you to confirm.
+From version 0.3.1 you can let one session run without asking you. Open the session, tap the three dots and turn on **Allow everything**, or tap **Stop asking in this session** on a request. The app asks you to confirm.
 
-- **It covers that session only**, and it is off until you turn it on. While it is on, the session's header says "approving everything". You turn it off in the same menu.
+- **It covers that session only**, and it is off until you turn it on. While it is on, the session's header says "Allows everything". You turn it off in the same menu.
 - **It stays on until you turn it off**, also after the PC restarts and while your phone is offline.
 - **The agent can then do anything it could do after your tap**, such as deleting files or pushing code. Use it for work you would have said yes to anyway.
 - **Questions and plans still come to you**, and so does a request that only offers a permanent rule.

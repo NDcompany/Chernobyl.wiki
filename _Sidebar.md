@@ -12,6 +12,7 @@
 - [Sessions](Sessions)
 - [Approvals](Approvals)
 - [Plans and audit](Plans-and-audit)
+- [Accounts, limits and achievements](Accounts-limits-and-achievements)
 - [Notifications and background](Notifications-and-background)
 - [Remote access](Remote-access)
 - [Android 4.4 tablet client](Android-4.4-tablet-client)

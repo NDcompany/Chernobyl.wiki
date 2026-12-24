@@ -53,6 +53,18 @@ If you set an OpenCode password in `companion.json` it is stored in plain text. 
 
 Notifications are created by the app on the phone. There is no push service, so notification content never leaves the device.
 
+## The microphone
+
+The microphone button uses your phone's own speech service, which on most phones is Google's. If your language is installed on the phone, the sound stays on it. If not, that service may send the sound to its servers. The app says so and asks before the first use. CHERNOBYL keeps no sound, and the words go to your computer only when you tap **Send**.
+
+## Accounts and limits
+
+**Profile, Accounts and limits** shows which account each agent is signed in to, the plan and how much of each limit is left. Your computer asks the agent's own program for this. It opens no login file, stores nothing about the account, and sends the answer only to your paired phone.
+
+## Achievements
+
+Points, achievements and ranks are counted on the phone and stay there.
+
 ## Files and git
 
 Folder listings, file content, git status and diffs are read only when the phone opens them, sent only to that phone and never written to the journal. File content and diffs are cleaned of known secret formats, and every value in a `.env` file is masked.
