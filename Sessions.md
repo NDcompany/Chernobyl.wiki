@@ -4,7 +4,7 @@ A session is one agent working on one task in one folder on your PC. From the ph
 
 ## Home, agents and sessions
 
-**Home** shows what waits for you, your newest sessions, how much of each agent's limits is left and recent activity. From version 0.3.2 the name of your computer is at the top. The search box at the top finds agents and sessions.
+**Home** shows what waits for you, your newest sessions, how much of each agent's limits is left and recent activity. The name of your computer is at the top. The search box at the top finds agents and sessions.
 
 ![CHERNOBYL Home on a paired phone: 1 host online, one active agent, no running sessions and no pending approvals](images/phone-paired-home.png)
 
@@ -34,6 +34,16 @@ A session is one agent working on one task in one folder on your PC. From the ph
 
 *The sessions list (demo data).*
 
+## Several computers
+
+From version 0.4.0 one phone can stay connected to several computers. To add one, open **Profile**, **Your computers**, **Add another computer** and scan its code.
+
+- One computer is on screen at a time. Its name is at the top of Home, Sessions, Agents and Approvals. Tap the name to change to another one.
+- Everything you see and do belongs to that computer: its sessions, its agents, a new task, an answer to a request.
+- The other computers stay connected. Their notifications say which computer they come from and open the app on it. A card on Home and Approvals tells you when another computer waits for you.
+
+Each connected computer uses a little more battery. **Disconnect** next to a computer takes only that one away.
+
 ## Start a new task
 
 1. Tap **New task** on the Sessions or Agents screen, or **Start Session** on an agent.
@@ -59,6 +69,7 @@ The session has one row at the top. The three dots open its menu, with **Files**
 - **MCP** shows how many MCP servers are connected. Tap it to see them, sign in, or reconnect one. Adding or removing servers stays on the PC.
 - **Permission mode** switches between **Ask before edits**, **Accept edits** (file edits apply without asking; commands still ask) and **Plan** (read and plan only until you approve the plan). Modes that bypass permissions are never offered.
 - **Allow everything** stops the approval requests for this session. See [Approvals](Approvals#stop-asking-in-one-session).
+- **Sub-agents and tasks** shows who works for a Claude Code session. See [Sub-agents and tasks](#sub-agents-and-tasks).
 - **Model**, **context** use, **rename** and **End session**, where the agent supports them.
 
 ![A bottom sheet titled Permission mode with Ask before edits, Accept edits and Plan, each with a one-line description](images/phone-permission-mode.png)
@@ -76,6 +87,16 @@ The session has one row at the top. The three dots open its menu, with **Files**
 - You can attach photos from the camera and run the agent's slash commands, where the agent supports them.
 - **Stop** interrupts the current turn. The session stays open for your next message.
 - **End session** ends it (asks first). Not every agent can be ended from the phone.
+
+### Sub-agents and tasks
+
+From version 0.4.0 the menu of a Claude Code session has **Sub-agents and tasks**. It shows:
+
+- the sub-agents: what each one does, how long it has been working and how it ended. Tap one to read its conversation;
+- commands running in the background, and messages planned for later;
+- the hooks and commands the session has. Of a hook you see only the name of its program, because the full command can hold a password.
+
+This is for looking only. You can't stop a sub-agent or write to it from the phone. It works for sessions started on the phone and at the computer. Codex, OpenCode and Antigravity don't show this yet.
 
 ### Sessions started on the PC
 

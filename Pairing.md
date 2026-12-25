@@ -20,7 +20,7 @@ Your phone and PC must be on the same Wi-Fi the first time, unless you set up a 
 
 *The page on the phone.*
 
-If the app is already set up with another computer, it shows the details first and connects only when you tap **Connect to this computer**. One phone uses one computer at a time.
+If the app is already set up with another computer, it shows the details first and connects only when you tap **Connect to this computer**. The first computer stays connected. See [Several computers](Sessions#several-computers). Before version 0.4.0 a phone could keep only one.
 
 A code works once and for 5 minutes. If it has expired, press **New code** on the PC. Don't share a picture of it: whoever scans a fresh code can control the agents on your PC.
 
@@ -72,11 +72,11 @@ If you set up with the script, list the phones and revoke one by its id:
 & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --revoke <device-id>
 ```
 
-The phone shows its own id under **Profile**, **Your computer**. Restoring an older backup later does not bring a removed phone back.
+The phone shows its own id under **Profile**, **Your computers**. Restoring an older backup later does not bring a removed phone back.
 
 ## Disconnect on the phone
 
-**Profile**, **Security & device**, **Disconnect this computer** deletes the key from the phone, and the app goes back to demo data. This does not remove the phone on the PC. Do both if the phone should never connect again.
+**Profile**, **Your computers**, **Disconnect** next to a computer deletes its key from the phone. Other computers stay connected. When none is left, the app goes back to demo data. This does not remove the phone on the PC. Do both if the phone should never connect again.
 
 ## How pairing works
 
@@ -88,4 +88,4 @@ The phone shows its own id under **Profile**, **Your computer**. Restoring an ol
 
 The access key (the `HOST_TOKEN` variable on the PC) lets a connection in. The code brings it, so there is nothing to type. You enter it yourself only with the [Android 4.4 tablet client](Android-4.4-tablet-client), or when the companion is older than 0.1.3.
 
-A key belongs to the computer it came from. Connecting to a different computer deletes it, so the phone never sends one computer's key to another. **Profile**, **Security & device** shows whether it is stored.
+A key belongs to the computer it came from. The phone keeps one for each computer and sends it only to the addresses that came in the same code. **Profile**, **Security & device** shows whether it is stored.

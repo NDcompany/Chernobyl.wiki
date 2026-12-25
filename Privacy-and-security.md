@@ -1,6 +1,6 @@
 # Privacy and security
 
-CHERNOBYL is local-only. There is no CHERNOBYL cloud, account, relay, hosted database, analytics, crash reporting or telemetry. Data moves only between your PC and your paired phone, over a connection that is end-to-end encrypted after pairing. Away from home that connection can pass through a service you switched on yourself, such as the Tor network or ngrok, which carries it but cannot read it. See [Remote access](Remote-access). Nothing is sent to N&D Co., because there is no server to send it to.
+CHERNOBYL is local-only. There is no CHERNOBYL cloud, account, relay, hosted database, analytics, crash reporting or telemetry. Data moves only between your PC and your paired phone, over a connection that is end-to-end encrypted after pairing. Away from home it goes directly between the two, or through a service you switched on yourself, such as the Tor network or ngrok, which carries it but cannot read it. See [Remote access](Remote-access). Nothing is sent to N&D Co., because there is no server to send it to.
 
 The agents you connect still send your prompts to their own providers under those providers' terms, as they do when you use them at the desk: Anthropic for Claude Code, OpenAI for Codex, Google for Antigravity. Each agent keeps its own data under its own policy.
 
@@ -18,6 +18,14 @@ The full list of what is stored, where and for how long is in the repository's [
 The companion's own socket is plain `ws://`; the security is in the encrypted session, not in TLS. Someone in the middle sees encrypted messages only.
 
 There is no forward secrecy yet: the session uses the shared key and fresh random values, not a key exchange.
+
+## The direct connection
+
+This is part of **Use it away from home**, which is off until you turn it on. Phone and PC meet over Tor and then try to talk directly. For that, each asks a public server for its own internet address: Cloudflare (`stun.cloudflare.com`), and Google (`stun.l.google.com`) only when Cloudflare doesn't answer.
+
+- That server sees the internet address and the time. It is not told what for or who you connect with, and gets none of your data. Cloudflare's and Google's own privacy policies apply.
+- Your internet providers can see that your phone and your PC talk to each other, not what they say.
+- The PC tells its address only to a phone that is paired.
 
 ## What the PC stores
 
@@ -78,13 +86,13 @@ The terminal is off unless you turn it on. When it is on, the command line you r
 ## Delete your data
 
 - **Remove a phone from the PC:** press **Remove** next to it in CHERNOBYL, or run `chernobyl-companion --revoke <device-id>` if you use the script. See [Pairing](Pairing#remove-a-phone).
-- **Disconnect on the phone:** Profile, Security & device, **Disconnect this computer**. This deletes the pairing key and token from the phone.
+- **Disconnect on the phone:** Profile, Your computers, **Disconnect** next to the computer. This deletes its pairing key and token from the phone. Other computers stay connected.
 - **Erase everything on the PC:** stop the companion, run `--uninstall-autostart`, and delete the CHERNOBYL folder.
 - **Erase everything on the phone:** uninstall the app or clear its storage.
 
 ## Known limits
 
-- The app has been tested on emulators, not yet on a physical phone. Camera scanning and phone makers' battery settings are not yet confirmed.
+- Most testing is done on emulators, and the app is in use on one real phone. Battery settings of other phone makers and the direct connection on mobile networks are not yet confirmed.
 - No independent security assessment has been done. Automated tests and our own review are not a substitute for one.
 - The Windows companion is not code-signed. [Check its checksum](Checking-downloads) before you run it.
 - The Android app includes Google's ML Kit barcode scanner, which the camera library uses to read the QR code, and Google Play services libraries that the notifications library brings in.

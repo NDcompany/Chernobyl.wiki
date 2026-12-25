@@ -38,11 +38,11 @@ The **Profile** tab leads to every settings section.
 
 | Section | What it holds |
 | --- | --- |
-| Your computer | The connected computer and its addresses, and every computer it reports |
+| Your computers | Every connected computer with its addresses, **Add another computer** and **Disconnect** |
 | Agent integrations | Which kinds of agent can be picked for a new task |
 | Notification settings | Push notifications, approval alerts and session-finished alerts |
-| Appearance | The theme (monochrome, light, fixed) and Reduce motion |
-| Security & device | Whether a computer is connected and the access key is stored, Remove the access key, Disconnect this computer |
+| Appearance | The theme (same as the phone, light or dark) and Reduce motion |
+| Security & device | Whether a computer is connected and the access key is stored, and Remove the saved access key |
 | Audit history | Your approval decisions |
 
 ![Agent integrations with switches for Claude Code, OpenCode, Codex, Antigravity, Browser automation, Local agent and Custom agent](images/phone-settings-integrations.png)
@@ -51,7 +51,7 @@ The **Profile** tab leads to every settings section.
 
 ![Appearance settings: Theme monochrome light, fixed, and a Reduce motion switch that follows the system setting](images/phone-settings-appearance.png)
 
-*CHERNOBYL has one theme, monochrome and light. Reduce motion follows the system unless you switch it on.*
+*Appearance (an older picture, from before the dark theme). Reduce motion follows the system unless you switch it on.*
 
 ![Connected hosts in demo mode: three simulated hosts with addresses, platform and status, and a Connect a host button](images/phone-settings-hosts-demo.png)
 

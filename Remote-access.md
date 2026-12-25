@@ -37,7 +37,19 @@ This is the easy way. It needs no account, no router settings and no payment. It
 1. In CHERNOBYL on the PC, open **Settings** and turn on **Use it away from home**. Press **Save**.
 2. Press **Connect a phone** and scan the new code. A phone you connected before does not know the new way until it scans again.
 
-Your phone still tries your home network first. When nothing nearer answers, it finds your PC over the Tor network. The first connection can take up to half a minute, and messages arrive with some delay. It does not work on networks that block Tor.
+Your phone still tries your home network first. When nothing nearer answers, it finds your PC over the Tor network. The first connection can take up to half a minute. It does not work on networks that block Tor.
+
+### The direct connection
+
+From version 0.4.0 phone and PC use Tor only to find each other, and then try to talk directly. In our tests a message took about 40 ms that way, instead of 350 to 750 ms over Tor. There is nothing to set up, but both sides need 0.4.0.
+
+- The first time takes up to a minute. After that it takes a few seconds, until CHERNOBYL on the PC restarts.
+- Some mobile networks don't allow a direct connection. Then everything stays on Tor and only takes longer.
+- When you change from Wi-Fi to mobile data, the app connects over Tor again and looks for a new direct way.
+
+For this, phone and PC each ask a public server for their own internet address: Cloudflare's, and Google's if Cloudflare's doesn't answer. No server of ours is involved. See [Privacy and security](Privacy-and-security#the-direct-connection).
+
+### Who can see what
 
 The Tor relays pass on encrypted data and cannot read it. The first relay sees your internet address and that you use Tor. Your internet provider can see that you use Tor too, and some countries restrict that.
 

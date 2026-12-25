@@ -26,7 +26,13 @@ No. Data moves only between your phone and your PC, encrypted end to end after p
 
 ## Can I use it away from home?
 
-Yes. Turn on **Use it away from home** in the Windows app and scan a new code. It needs no account and uses the Tor network, so it is slower than Wi-Fi. Your own ngrok address, Tailscale or another tunnel works too. See [Remote access](Remote-access).
+Yes. Turn on **Use it away from home** in the Windows app and scan a new code. It needs no account. Phone and PC find each other over the Tor network and then talk directly when your networks allow it. When they don't, it stays on Tor and is slower.
+
+Both sides need version 0.4.0 for the direct connection. Your own ngrok address, Tailscale or another tunnel works too. See [Remote access](Remote-access).
+
+## Can I use it with more than one computer?
+
+Yes, from version 0.4.0. See [Several computers](Sessions#several-computers).
 
 ## Can someone who steals my token run commands?
 
@@ -54,7 +60,7 @@ Yes. Tap **Try the demo** on the welcome screen. See [Using demo mode](Using-dem
 
 ## Is there a dark theme?
 
-No. The phone app has one theme, monochrome and light.
+Yes. Choose **Same as the phone**, **Light** or **Dark** under **Profile**, **Appearance**. The Windows app follows the phone from version 0.4.0.
 
 ## Who makes it?
 
