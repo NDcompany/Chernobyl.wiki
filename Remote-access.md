@@ -1,47 +1,31 @@
 # Remote access
 
-CHERNOBYL has no cloud relay of its own. You choose how your phone reaches your PC: your home Wi-Fi, the Tor network, a private network such as Tailscale, or a tunnel you run yourself.
+Use CHERNOBYL when you are not on your home Wi-Fi. There is no CHERNOBYL server in the middle. You choose the way your phone reaches your PC.
 
-Security comes from pairing, not from the network. After pairing, every message between phone and PC is encrypted end to end with a key only those two hold. A router, Tor relay, VPN relay or tunnel in between sees encrypted messages, their timing and their size, but not their content.
+| Way | What you need | For whom |
+| --- | --- | --- |
+| [Same Wi-Fi](#at-home-same-wi-fi) | Nothing. It works after pairing | Everyone, at home |
+| [The switch in the Windows app](#away-from-home-the-switch-in-the-windows-app) | One switch, then a new code | Most people |
+| [Your own ngrok address](#away-from-home-ngrok-in-the-windows-app) | A free ngrok account | Networks that block Tor |
+| [Tailscale](#away-from-home-tailscale) | Tailscale on both devices | People who use it already |
+| [Your own tunnel](#away-from-home-a-tunnel-cloudflare-tunnel-ngrok-caddy-nginx) | A tunnel or a server | People who run one |
 
-## What protects what
-
-- **The pairing key.** The QR code carries a 256-bit key made for that one phone. It is never sent over the network after that. Phone and PC prove to each other that they hold it, and every later message is sealed with ChaCha20-Poly1305. A replayed, altered or out-of-order message closes the connection.
-- **The access token.** The token (`HOST_TOKEN`) only lets a connection in. It must be at least 32 characters, and the companion refuses to listen beyond loopback without one. Beyond loopback, a token alone cannot run anything or read any state: the paired encrypted session is required too.
-- **Unless the network adds TLS**, a middleman can see the token in the connection request. That is why the token is not enough on its own.
-
-## At home: same Wi-Fi
-
-The [Windows app](Install-the-companion) and [the setup script](Set-up-with-the-script) both set this up for you. To do it by hand with the command-line companion:
-
-1. Start the companion on all interfaces with a token:
-
-   ```powershell
-   .\chernobyl-companion.exe --bind 0.0.0.0 --port 8787 --token <your-token>
-   ```
-
-2. Create a pairing QR for your PC's LAN address (replace the example address with yours):
-
-   ```powershell
-   .\chernobyl-companion.exe --pair --endpoint ws://192.168.1.50:8787
-   ```
-
-   If the companion is already running, `--pair` asks it to create the offer, so you do not need to restart it.
-
-3. On the phone, pair as described in [Pairing](Pairing).
+Every message between phone and PC is encrypted from end to end with a key that only those two have. A router, relay or tunnel in between sees that messages pass, when and how large they are. It cannot read them.
 
 ## Away from home: the switch in the Windows app
 
-This is the easy way. It needs no account, no router settings and no payment. It is off until you turn it on.
+It needs no account, no router settings and no payment. It is off until you turn it on.
 
-1. In CHERNOBYL on the PC, open **Settings** and turn on **Use it away from home**. Press **Save**.
-2. Press **Connect a phone** and scan the new code. A phone you connected before does not know the new way until it scans again.
+1. On the PC, open CHERNOBYL and press **Settings**.
+2. Turn on **Use it away from home...** and press **Save**.
+3. Press **Connect a phone** and scan the new code. A phone you connected before does not know the new way until it scans again.
+4. Turn off Wi-Fi on the phone and open the app, to see that it works.
 
-Your phone still tries your home network first. When nothing nearer answers, it finds your PC over the Tor network. The first connection can take up to half a minute. It does not work on networks that block Tor.
+The phone always tries your home network first. When nothing nearer answers, it finds your PC over the Tor network. The first connection can take up to half a minute. It does not work on networks that block Tor.
 
 ### The direct connection
 
-From version 0.4.0 phone and PC use Tor only to find each other, and then try to talk directly. In our tests a message took about 40 ms that way, instead of 350 to 750 ms over Tor. There is nothing to set up, but both sides need 0.4.0.
+Phone and PC use Tor only to find each other, and then try to talk directly. A message then arrives faster than over Tor. There is nothing to set up. Both sides need version 0.4.0 or newer.
 
 - The first time takes up to a minute. After that it takes a few seconds, until CHERNOBYL on the PC restarts.
 - Some mobile networks don't allow a direct connection. Then everything stays on Tor and only takes longer.
@@ -64,7 +48,27 @@ You need your own free ngrok account for this.
 
 CHERNOBYL starts ngrok for you and keeps it running. ngrok sees encrypted messages, not their content.
 
-The sections below are for the command-line companion.
+## At home: same Wi-Fi
+
+The [Windows app](Install-the-companion) and [the setup script](Set-up-with-the-script) set this up for you. There is nothing to do after [pairing](Pairing). To do it by hand with the command-line companion:
+
+1. Start the companion on all interfaces with a token:
+
+   ```powershell
+   .\chernobyl-companion.exe --bind 0.0.0.0 --port 8787 --token <your-token>
+   ```
+
+2. Create a pairing QR for your PC's LAN address (replace the example address with yours):
+
+   ```powershell
+   .\chernobyl-companion.exe --pair --endpoint ws://192.168.1.50:8787
+   ```
+
+   If the companion is already running, `--pair` asks it to create the offer, so you do not need to restart it.
+
+3. On the phone, pair as described in [Pairing](Pairing).
+
+The next sections are for the command-line companion, for people who set up their own network.
 
 ## Away from home: Tailscale
 
@@ -130,13 +134,27 @@ If the addresses make the payload too long for a terminal QR code, the companion
 - Browsers cannot connect: a WebSocket request that carries a browser `Origin` header is refused.
 - Revoke a lost phone at once: see [Pairing](Pairing#remove-a-phone).
 
-## Reconnecting or not allowed
+## What protects what
 
-The app shows two different states when it loses the companion.
+- **The pairing key.** The QR code carries a 256-bit key made for that one phone. It is never sent over the network after that. Phone and PC prove to each other that they hold it, and every later message is sealed with ChaCha20-Poly1305. A replayed, altered or out-of-order message closes the connection.
+- **The access token.** The token (`HOST_TOKEN`) only lets a connection in. It must be at least 32 characters, and the companion refuses to listen beyond loopback without one. Beyond loopback, a token alone cannot run anything or read any state: the paired encrypted session is required too.
+- **Unless the network adds TLS**, a middleman can see the token in the connection request. That is why the token is not enough on its own.
 
-| State | What the app does | Usual causes |
+## Troubleshooting
+
+| What you see | Why | What to do |
 | --- | --- | --- |
-| **Reconnecting** | Retries on its own, working through the addresses in the QR. Commands you sent wait and are sent again once it reconnects. | A Wi-Fi drop, switching networks, the companion restarting, or missed heartbeats. |
-| **Not allowed** | Stops trying until you act. | Wrong or missing token, a revoked phone, an expired or already used pairing, a version mismatch. |
+| It works at home, not outside | The phone does not know the outside way | Turn the switch on, press **Save**, and scan a new code |
+| **Away from home** says "Not working right now" | The Tor network or ngrok cannot be reached from the PC | Wait a minute. With ngrok, check that it is signed in and the address is yours |
+| "The connection from anywhere is still starting. Wait a minute and press New code." | The PC is still connecting | Wait, then press **New code** |
+| Connecting takes long | The first connection over Tor can take half a minute | Wait. Later ones are faster |
+| Everything is slow outside | The mobile network allows no direct connection, so all goes over Tor | Try another network, or use ngrok or Tailscale |
+| It never connects on one network | That network blocks Tor | Use mobile data, ngrok or Tailscale there |
+| "The ngrok program is not on this PC" | ngrok is not installed | Install it and sign in, or leave the address empty |
+| It stopped when the PC was left alone | The PC went to sleep | Turn on **Keep this PC awake while CHERNOBYL is on** |
+| "Not allowed" | The PC refuses this phone | Scan a new code. See [Troubleshooting](Troubleshooting#not-allowed) |
 
-What to do for each reason is in [Troubleshooting](Troubleshooting).
+## Next steps
+
+- [Privacy and security](Privacy-and-security)
+- [Several phones and computers](Several-phones-and-computers)

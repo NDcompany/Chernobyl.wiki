@@ -1,51 +1,73 @@
 # Notifications and background
 
-CHERNOBYL alerts you on the phone when an agent asks for approval and when a session finishes. The alerts are created by the app itself from its own connection to your PC. There is no push service (no Firebase Cloud Messaging), so alert content never leaves your phone and PC.
+The app tells you when an agent needs you and when it has finished. The alerts are made on the phone, from its own connection to your PC. No push service is involved.
 
-## Turn alerts on
+## What you get
 
-1. Allow notifications when Android asks after the first connection (Android 13 and later).
-2. Open **Profile**, **Notification settings** and choose what you want:
-   - **Push notifications**: device-level alerts on or off.
-   - **Approval alerts**: when an agent requests permission.
-   - **Session finished**: when a task completes.
+![Android's notification list with three numbered markers](images/app-alerts.webp)
 
-![Notification settings with switches for Push notifications, Approval alerts and Session finished, and a note about the background connection](images/phone-settings-notifications.png)
+| # | Alert | When |
+| --- | --- | --- |
+| 1 | An agent needs you | It asks for permission or has a question. The alert names the agent, the computer and the command |
+| 2 | **Finished** | An agent has finished its work. The alert names the session and the computer |
+| 3 | **Background connection** | Stays while the app is connected in the background. It keeps the alerts coming |
 
-*Notification settings.*
+- Tap an alert to open the conversation at the request. There are no Allow or Deny buttons in the alert itself, so you always see the whole command first.
+- On a locked screen the content is hidden.
+- When you answer on another device, the alert goes away here too.
+- While the app is open, a message at the top with an **Open** button comes instead.
 
-![An Android notification from CHERNOBYL: Approval needed, Claude Code wants to run shell command: npm run check](images/phone-notification-approval.png)
+## Choose your alerts
 
-*An approval alert. Tap it to open the app.*
+1. Allow notifications when Android asks, after the first connection.
+2. Open **Profile**, **Notifications**.
 
-## The background connection
+![The notification settings with three numbered markers](images/app-notifications.webp)
 
-While a host is paired, a foreground service keeps the connection open with the app in the background. Android shows it as an ongoing notification, **Background connection**, "Connected to your desktop companion".
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Notifications** | All alerts on or off |
+| 2 | **An agent needs you** | Requests and questions |
+| 3 | **An agent has finished** | Finished work |
 
-![An ongoing Android notification: Background connection, Connected to your desktop companion](images/phone-notification-background.png)
+## When alerts do not come
 
-*The ongoing notification that keeps alerts coming while the app is in the background.*
+Alerts stop:
 
-Alerts do **not** arrive:
+- while the PC is off, asleep or offline;
+- after you swipe the app away from the list of recent apps;
+- after the phone restarts, until you open the app once.
 
-- while that connection is down (for example the PC is off or out of reach);
-- after you swipe the app away from recent apps;
-- after the phone restarts, until you open the app again.
+When the connection returns, the app tells you about requests it missed, up to three.
 
-The app has been tested on emulators so far. How phone makers' own battery settings affect the background connection has not yet been checked on physical phones.
+A session you started at the PC gives a **Finished** alert only when its work took a minute or longer.
 
-## Connection states
+## Let it run in the background
 
-The status at the top of Home tells you where the connection stands.
+Some phones stop apps to save power. If alerts are late or missing:
 
-![Home with a yellow status reading Reconnecting](images/phone-reconnecting.png)
+1. Open the phone's **Settings**, **Apps**, **CHERNOBYL**.
+2. Open **Battery** (the name differs from phone to phone).
+3. Choose the setting that does not limit the app, often called **Unrestricted**.
 
-*Reconnecting: the app retries on its own. Commands you sent wait and are sent again once it reconnects.*
+How each phone maker handles this has not been checked for this guide.
 
-![Home with a red status reading Access denied, re-pair this phone](images/phone-denied.png)
+## Tablet
 
-*Not allowed (called Access denied before 0.2.0): the app stops trying until you act. See [Troubleshooting](Troubleshooting).*
+The Android 4.4 app has its own settings: see [Android 4.4 tablet client](Android-4.4-tablet-client#settings-and-alerts).
 
-## Tablet client
+## Troubleshooting
 
-The Android 4.4 tablet client has its own alert settings and a **Keep the connection awake** option. See [Android 4.4 tablet client](Android-4.4-tablet-client).
+| What you see | Why | What to do |
+| --- | --- | --- |
+| No alerts at all | Notifications are off in Android or in the app | Check **Profile**, **Notifications**, then the phone's own settings for CHERNOBYL |
+| Alerts stop after some hours | The phone stopped the app | [Let it run in the background](#let-it-run-in-the-background) |
+| No **Background connection** in the list | The app was swiped away or the phone restarted | Open the app once |
+| The PC stops answering at night | It went to sleep | Turn on **Keep this PC awake while CHERNOBYL is on** in **Settings** on the PC |
+| "X no longer allows this phone" | The phone was removed on that PC | Scan a new code if it should have access |
+| An alert for a request that is already answered | The phone was offline when it was answered | Open the app. The list corrects itself |
+
+## Next steps
+
+- [Approvals](Approvals)
+- [Remote access](Remote-access)

@@ -1,115 +1,150 @@
 # Android 4.4 tablet client
 
-The main app needs Android 7.0 or later. For older tablets on Android 4.4 (KitKat) there is a separate client written in plain Java. It is about 300 KB, needs no Google Play services, and pairs and encrypts exactly like the phone app, so an old tablet can sit beside your desk as a screen for your agents.
+An old tablet can sit beside your desk and show your agents. This is a separate, small app for Android 4.4 (KitKat). It pairs and encrypts like the phone app and needs no Google services. For Android 7.0 or later, use the [phone app](Install-the-app).
 
-It has the phone app's main tools: sessions, live conversations, approvals, alerts, files and git, plus the session chips (model, permission mode, context, rename, End), "/" commands, camera photos, the MCP sheet, PC sessions (Live on PC, fork), git pull and, when the PC turned it on, the Terminal.
+The pictures on this page were made in a window the size of a tablet on a newer Android version. On Android 4.4 the bars at the edges look different. Version 0.5.0 has not been confirmed on a real Android 4.4 tablet yet.
 
-The screenshots on this page come from an Android 4.4 emulator paired with a companion serving its demo data, so the agents and sessions are marked **Simulated**.
+## What it can do
+
+| It has | It does not have |
+| --- | --- |
+| Sessions, live conversations, new sessions | Several computers. It keeps one |
+| Approvals, with **Allow everything** | Achievements |
+| Files, changes, commit, pull, push, terminal | The app's demo mode |
+| Accounts and limits | Dark mode |
+| Sub-agents and tasks (Claude Code) | |
+| Your name and picture, and a name for the tablet | |
+| Voice typing and photos | |
+| Alerts for requests and finished sessions | |
 
 ## Install
 
-1. Download `chernobyl-kitkat-0.4.0-android4.4.apk` from the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest) (app ID `in.ndcompany.chernobyl.kitkat`). [Check it](Checking-downloads) if you like.
+1. Download `chernobyl-kitkat-0.5.0-android4.4.apk` from the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest). [Check it](Checking-downloads) if you like.
 2. On the tablet, open **Settings**, **Security** and turn on **Unknown sources**.
-3. Copy the APK to the tablet over USB and open it in a file manager, or install it from a PC with `adb install chernobyl-kitkat-0.4.0-android4.4.apk`.
-4. Open **CHERNOBYL**. It starts on **Pair**.
+3. Copy the file to the tablet over USB and open it in a file manager.
+4. Open **CHERNOBYL**. It starts on the **Pair** page.
 
 ## Pair
 
-1. On the PC, with the companion running, create an offer for an address the tablet can reach:
+1. On the PC, open CHERNOBYL and press **Connect a phone**.
+2. On the tablet, tap **Scan QR** and point the camera at the code.
+3. If the camera cannot read it, [get the code as text](Pairing#if-you-cannot-scan), paste it into the first field and tap **Pair and connect**.
 
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --pair --endpoint ws://<your PC's LAN address>:8787
-   ```
+![The tablet's Pair page with four numbered markers](images/tablet-pair.webp)
 
-   or use your tunnel's `wss://` address. Offers expire after 5 minutes and work once.
-2. Paste the `payload: {...}` line into the first field (or tap **Scan QR** and point the camera at the QR code).
-3. Type the access token into the second field. [The setup script](Set-up-with-the-script) prints it. The Windows app does not show it, so the tablet works with the script setup only. Unlike the phone app, the tablet takes the token on the same screen.
-4. Tap **Pair and connect**.
+*Already paired. The tablet's id and address are covered.*
 
-The rail on the left shows **Online** and Home fills in. "Keys stored in" on the Pair screen says whether the Android Keystore protects the stored key (the normal case) or only app-private storage.
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Code | Paste the text of the code here |
+| 2 | **Access token (optional)** | Leave it empty. The code brings the token. Type one only if the PC has a new token and you keep the pairing |
+| 3 | **Pair and connect**, **Scan QR** | Connect with the pasted text, or scan |
+| 4 | **Unpair** | The tablet forgets the PC |
 
-![Tablet Pair screen with an instruction line, Status Not paired, keys stored in the Android Keystore, a payload field, an access token field and Pair and connect and Scan QR buttons](images/tablet-pair.png)
+The line under the name on the left says **Online** when it is connected.
 
-*The Pair screen, where the tablet client starts.*
+## Home
 
-![Tablet Pair screen with a pasted payload, blurred, and a masked access token](images/tablet-pair-filled.png)
+![The tablet's Home with five numbered markers](images/tablet-home.webp)
 
-*Payload and token filled in. The key in the payload is blurred here.*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | State | **Online** when the PC answers |
+| 2 | Numbers | Agents, running sessions and waiting requests. "Hosts online" counts agents too, not computers |
+| 3 | Agents | Each agent and its state |
+| 4 | **Accounts and limits** | [Who each agent is signed in as](Accounts-limits-and-achievements), and what is left |
+| 5 | **Recent activity** | What happened lately |
 
-![Tablet Pair screen after pairing: Status Connected, the device id, the endpoint, and Pair and connect, Scan QR, Reconnect and Unpair buttons](images/tablet-pair-connected.png)
+## Sessions
 
-*Once paired, the Pair screen shows the status, device and addresses, and adds Reconnect and Unpair.*
+The list is on the left, the conversation on the right.
 
-To change only the token later, type the new one and leave the payload field empty: the pairing is kept.
+![A session on the tablet with six numbered markers](images/tablet-session.webp)
 
-## Home and sessions
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **New** | Starts a session |
+| 2 | A session | Tap it to open it |
+| 3 | Buttons | **Allow everything**, **Files**, **Changes**, the model, **Rename**, **End session**. Claude Code also has **Sub-agents and tasks** |
+| 4 | A request | Answer it here |
+| 5 | **Photo**, **Speak** | Add a photo, or say your message |
+| 6 | **Stop**, **Send** | Stop the work, or send your message |
 
-![Tablet Home: Connected, a note that the companion runs its mock adapter, tiles for hosts online, agents, running sessions and pending approvals, and a list of five simulated agents](images/tablet-home.png)
+### Start a session
 
-*Home on the tablet.*
+![The New session window with six numbered markers](images/tablet-new-session.webp)
 
-![Tablet sessions list with running, idle and completed sessions and a New button, and a prompt to pick a session](images/tablet-sessions.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Agent** | Who does the work |
+| 2 | **Workspace** | The folder |
+| 3 | **Model** | The model, or the PC's own setting |
+| 4 | **Task title** | A name, 3 to 80 characters |
+| 5 | **First prompt** | What the agent should do |
+| 6 | **Start** | Starts it |
 
-*Sessions, with a **New** button to start one.*
+### Speak a message
 
-![The tablet's sessions list beside a Claude Code conversation splitting a billing module, with Stop and Send under a message box](images/tablet-conversation.png)
-
-*A live conversation beside the sessions list.*
-
-![New session dialog on the tablet with an agent picker, optional project, task title and first prompt, and Cancel and Start buttons](images/tablet-new-session.png)
-
-*Starting a new session.*
+Tap **Speak**. The tablet's own speech screen opens and writes your words into the box. Read them and tap **Send**. The tablet needs a speech service, usually Google's, and the sound may go to its servers. If there is none, the button is not there.
 
 ## Approvals
 
-![A tablet conversation with an inline approval card: run shell command npm run check, medium risk, with Allow once, Allow for session and Deny](images/tablet-inline-approval.png)
+![The tablet's Approvals page with five numbered markers](images/tablet-approvals.webp)
 
-*An approval inside a live session: the exact command, its risk and the answers the agent offers.*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Request | Who wants to do what |
+| 2 | Risk | How risky this kind of action is |
+| 3 | **Allow**, **Deny**, **More...** | Your answer |
+| 4 | "Open" and the session's name | Goes to the conversation |
+| 5 | **Decided** | Earlier answers |
 
-![Tablet Approvals screen after deciding: nothing waiting, and the decided request listed under Decided](images/tablet-approvals-decided.png)
-
-*The Approvals screen lists what is waiting and what you decided.*
+**Allow everything** works as on the phone: it asks first, covers one session and stays on until you turn it off. Read [Approvals](Approvals#allow-everything-in-one-session).
 
 ## Files and changes
 
-The **Files** tab shows each workspace with **Files**, **Changes** and, when the PC turned it on, **Terminal**.
+![The tablet's Files and changes page with five numbered markers](images/tablet-changes.webp)
 
-![Tablet Files and changes screen with the demo-app workspace selected and its folders and files listed](images/tablet-files.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Folder | Choose one of your folders |
+| 2 | **Files**, **Changes**, **Terminal** | Three views of the folder. The terminal must be [turned on at the PC](Terminal#turn-it-on) |
+| 3 | **Stage** | Puts the file in the next commit |
+| 4 | **Commit message** | What you changed |
+| 5 | **Commit staged**, **Pull**, **Push** | Save, get and send changes |
 
-*Browsing a workspace on the tablet.*
-
-![Tablet Changes view: branch main with no upstream, one changed file with a Stage button, a commit message box and Commit staged, Pull, Push and Refresh](images/tablet-changes.png)
-
-*Changes on the tablet.*
-
-![Tablet Terminal view with a warning that commands run on the PC without approval prompts, a command box and a Run button](images/tablet-terminal.png)
-
-*The terminal, shown only when the PC turned it on.*
+See [Files and changes](Files-and-changes) for what each step does.
 
 ## Settings and alerts
 
-![Tablet Settings: alerts for approval requests and finished sessions, a Keep the connection awake option, and an audit history with one approved request](images/tablet-settings.png)
+![The tablet's Settings with six numbered markers](images/tablet-settings.webp)
 
-*Alerts, the keep-awake option and the tablet's own audit history.*
-
-- **Approval alerts** and **Session finished** turn the two kinds of alert on or off.
-- A foreground notification keeps the connection while the app is in the background. When the screen is off, Android 4.4 may sleep the CPU and Wi-Fi, and alerts then arrive when it wakes. Tick **Keep the connection awake** for instant alerts; it costs battery.
-- **Audit history** lists every approval decision made on the tablet, stored in app-private storage on the tablet only.
-
-## Good to know
-
-- `wss://` works on Android 4.4: the app turns on TLS 1.2 itself and carries the Let's Encrypt (ISRG) root certificates that Android 4.4 lacks, so ngrok addresses validate. A certificate error in "Status" means the tunnel uses some other certificate authority.
-- Android 4.4 has no ChaCha20-Poly1305 built in, so the client carries its own implementation of the same encryption as the phone app.
-- Removing or changing the lock screen can wipe Android 4.4's keystore; the app then asks you to pair again.
-
-## Status messages
-
-| Status | Meaning | What to do |
+| # | Area | What it is for |
 | --- | --- | --- |
-| Refused: unauthorized | Wrong or missing token | Type the right token and leave the payload field empty to keep the pairing |
-| Refused: unknown device, or offer expired | The pairing offer was not found or ran out | Make a new offer on the PC and pair again |
-| Refused: device revoked | The PC revoked this tablet | Pair again with a new offer |
+| 1 | **What should we call you?** | Your name, shared with your PC and other phones |
+| 2 | **Add a picture** | Your picture |
+| 3 | **What is this tablet called?** | The name the PC shows |
+| 4 | **Alerts** | Requests and finished sessions |
+| 5 | **Keep the connection awake while the screen is off** | Alerts come at once, and the battery empties faster |
+| 6 | **Audit history** | Your answers on this tablet |
 
-![Tablet Pair screen with the rail showing Refused and the status Refused: device revoked](images/tablet-revoked.png)
+Without number 5, Android 4.4 may let Wi-Fi sleep when the screen is off. Alerts then come when it wakes up.
 
-*A revoked tablet. The rail and the Pair screen both say so.*
+## Troubleshooting
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| "Refused: unauthorized" | The token is wrong | Pair again with a new code. The code brings the right token |
+| "Refused: unknown device", or the offer expired | The code was used or ran out | Press **New code** on the PC and pair again |
+| "Refused: device revoked" | The tablet was removed on the PC | Pair again with a new code |
+| "Camera unavailable" | The camera is in use or missing | Paste the code as text |
+| It asks to pair again by itself | Removing or changing the lock screen can delete Android 4.4's stored keys | Pair again |
+| A certificate error in the status | Your tunnel uses a certificate the app does not know. ngrok addresses work | Use an ngrok address, or a certificate from Let's Encrypt |
+| "The terminal is off on this PC" | It is off until you turn it on | [Turn it on](Terminal#turn-it-on) |
+| "Wait for this turn to finish" | This agent takes no messages during its work | Wait, or tap **Stop** |
+| No **Speak** button | The tablet has no speech service | Type instead |
+
+## Next steps
+
+- [Approvals](Approvals)
+- [Several phones and computers](Several-phones-and-computers)

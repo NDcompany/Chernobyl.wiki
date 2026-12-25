@@ -1,6 +1,6 @@
 # Set up with the script
 
-Most people do not need this page: [the Windows app](Install-the-companion) sets everything up without commands. Use the script if you want OpenCode, the terminal, your own tunnel address or full control over the settings.
+Most people do not need this page: [the Windows app](Install-the-companion) sets everything up without commands. Use the script if you want OpenCode, the terminal, your own tunnel address or full control over the settings. It needs PowerShell, and it has no switches for Hermes, Goose, Copilot and Crush: [add those by hand](Agents#add-an-agent-by-hand).
 
 Use one or the other. If you run the Windows app later, it takes over what the script set up.
 
@@ -9,14 +9,14 @@ The companion is a small Windows program, `chernobyl-companion.exe`, that runs o
 You need:
 
 - Windows on a 64-bit PC.
-- At least one agent installed and signed in on that PC: Claude Code, Codex, OpenCode or Google Antigravity. CHERNOBYL uses each agent's own sign-in and never copies it.
+- At least one [agent](Agents) installed and signed in on that PC. CHERNOBYL uses each agent's own sign-in and never copies it.
 - The project folders you want the agents to work in.
 
 ## 1. Download
 
 From the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest), download:
 
-- `chernobyl-companion-0.4.0-windows-x64.exe` (the companion)
+- `chernobyl-companion-0.5.0-windows-x64.exe` (the companion)
 - `SHA256SUMS.txt`
 - **Source code (zip)**, which contains the setup script `scripts\setup-windows.ps1`
 
@@ -33,7 +33,7 @@ cargo build --release --manifest-path services/companion-rs/Cargo.toml
 Extract the source zip, open PowerShell in that folder and run the script with your project folders. Point `-Exe` at the companion you downloaded:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.4.0-windows-x64.exe"
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Workspaces 'C:\Projects\my-app' -Exe "$HOME\Downloads\chernobyl-companion-0.5.0-windows-x64.exe"
 ```
 
 If you built the companion yourself, leave out `-Exe`: the script uses `services\companion-rs\target\release\chernobyl-companion.exe` by default.
@@ -53,9 +53,7 @@ Keep the PowerShell window open: you need the QR code for [Pairing](Pairing). Ea
 
 The companion and ngrok run under small hidden launchers that start them again about 10 seconds after a crash.
 
-![The companion printing a pairing QR code in PowerShell, with the payload line above it and a note that the offer is valid for 300 seconds and single use](images/windows-companion-pairing-qr.png)
-
-*The pairing QR code the companion prints. The payload line above it is what you paste if you cannot scan.*
+The line that starts with `payload:` above the QR code is the same code as text. Paste it into the app if you cannot scan. Keep both private.
 
 ## Setup switches
 
@@ -70,8 +68,8 @@ The companion and ngrok run under small hidden launchers that start them again a
 | `-StartOpenCode` | Also runs `opencode serve --port <port> --hostname 127.0.0.1` hidden in the first workspace folder, now and at every login. Implies `-OpenCode`. Loopback addresses only. |
 | `-Antigravity` | Adds Google Antigravity (`agy acp`) for the same folders. Install agy and sign in first by running `agy` once. |
 | `-AntigravityModel <id>` | The model new Antigravity sessions start on, such as `gemini-3.8-flash-low` (`agy models` lists them). Implies `-Antigravity`. |
-| `-PhoneApprovals` | Lets Claude Code sessions you start in a terminal or VS Code ask your phone too. See [Approvals](Approvals#approvals-for-claude-code-sessions-started-on-the-pc). |
-| `-EnableTerminal` | Lets the paired phone run shell commands in your workspaces **without approval prompts**. Off unless you pass it. See [Sessions](Sessions#terminal). |
+| `-PhoneApprovals` | Lets Claude Code sessions you start in a terminal or VS Code ask your phone too. See [Approvals](Approvals#claude-code-sessions-started-on-the-pc). |
+| `-EnableTerminal` | Lets the paired phone run shell commands in your workspaces **without approval prompts**. Off unless you pass it. See [Terminal](Terminal). |
 | `-TunnelUrl wss://host` | Adds a second address for when you are away from home, a tunnel you run yourself. Turns on `requireE2e` and checks that the tunnel reaches the companion. See [Remote access](Remote-access). |
 | `-NgrokDomain <name>.ngrok-free.dev` | Runs an ngrok tunnel for you, now and at every login, and sets `-TunnelUrl`. Run `ngrok config add-authtoken` once yourself first. |
 | `-Ngrok <path>` | Where `ngrok.exe` is. Default `C:\ngrok\ngrok.exe`. |
@@ -121,6 +119,7 @@ Run these with the installed exe, for example `& "$env:LOCALAPPDATA\Programs\CHE
 | `--pair --endpoint ws://<address>:8787` | Prints a new single-use pairing QR code, valid for 5 minutes. Repeat `--endpoint` for more addresses. |
 | `--devices` | Lists the paired phones. |
 | `--revoke <device-id>` | Revokes a phone. Its live connection closes at once. |
+| `--agents` | Lists the agents it finds on this PC. |
 | `--tui` | Starts with a terminal screen for sessions and approvals on the PC (`j`/`k` move, `a` approve, `x` reject, `r` refresh, `?` help, `q` quit). |
 | `--background` | Runs without a window (what start-on-login uses). |
 | `--install-autostart` / `--uninstall-autostart` | Adds or removes start-on-login (your user's Run key, no admin rights needed). |
@@ -132,7 +131,7 @@ A restore onto a different PC needs the phone to pair again, because the pairing
 
 ## Demo data in the companion
 
-The companion's default settings, used when you start it without running the setup script, turn on a demo adapter. Its hosts, agents, sessions and approvals appear on the phone marked **Simulated**. The setup script turns that adapter off. To turn it off by hand, set `"enabled": false` on the `mock` entry in `companion.json`.
+The companion's default settings, used when you start it without running the setup script, turn on a demo adapter. Its hosts, agents, sessions and approvals appear on the phone as demo data. The setup script turns that adapter off. To turn it off by hand, set `"enabled": false` on the `mock` entry in `companion.json`.
 
 ## Update the companion
 
@@ -146,4 +145,21 @@ Download the new exe, check it, and run the setup script again with the same swi
 4. Delete the **Pair phone with CHERNOBYL** Start menu entry and, if you used `-NgrokDomain`, the `CHERNOBYL ngrok` value in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
 5. Optionally remove the `HOST_TOKEN` user environment variable and the "CHERNOBYL companion" firewall rule.
 
-Next: [Pairing](Pairing).
+## Troubleshooting
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| "No companion exe at ..." | The script does not know where your download is | Add `-Exe` with the full path to the companion |
+| "Workspace folder does not exist" | A folder name is wrong | Check each path after `-Workspaces` |
+| "The companion did not come up" | It refused to start | Run the installed program in a terminal to read why: `& "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe"` |
+| It refuses to start after you edited `companion.json` | A comma or bracket is wrong, or a needed part such as `retention` is gone | Undo the change, or copy `companion.json.bak` back |
+| "No LAN IPv4 address with a default gateway found" | The PC has no network | Connect it to your network and run the script again |
+| A warning that `claude` or `agy` is not on PATH | The agent is not installed for this user | Install it and sign in once |
+| "Tunnel check failed" | The tunnel does not reach the PC | Run ngrok once in a terminal to see why. Run `ngrok config add-authtoken` first if you have not |
+| The phone gets no connection | The firewall rule is missing | Run the script from an administrator PowerShell, or see [Troubleshooting](Troubleshooting#the-phone-cannot-reach-the-pc) |
+| `--help` prints one line only | The program has no longer help text | Use the table under [Companion commands](#companion-commands) |
+
+## Next steps
+
+- [Pairing](Pairing)
+- [Agents](Agents)

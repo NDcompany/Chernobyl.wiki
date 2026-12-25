@@ -1,168 +1,194 @@
 # Sessions
 
-A session is one agent working on one task in one folder on your PC. From the phone you can follow it as it runs, send the next instruction, stop it, and start new ones.
+A session is one agent working in one folder on your PC. On the phone you read along, send the next message, answer its requests, and stop or end it.
 
-## Home, agents and sessions
+To begin one, see [Start a task](Start-a-task).
 
-**Home** shows what waits for you, your newest sessions, how much of each agent's limits is left and recent activity. The name of your computer is at the top. The search box at the top finds agents and sessions.
+## Find a session
 
-![CHERNOBYL Home on a paired phone: 1 host online, one active agent, no running sessions and no pending approvals](images/phone-paired-home.png)
+Open the **Sessions** tab.
 
-*Home on a phone paired with a PC running Claude Code.*
+![The Sessions tab with five numbered markers](images/app-sessions.webp)
 
-**Agents** lists every agent with its host, status and number of sessions. Tap an agent to see its details, capabilities, workspaces, sessions and recent activity, and to start a session.
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **+** | Starts a new task |
+| 2 | **Search sessions** | Finds a session by name |
+| 3 | Agent filter | One agent only |
+| 4 | State filter | One state only |
+| 5 | A session | Tap it to open the conversation |
 
-![Agents list in demo mode with Claude Code, OpenCode, Codex, Browser Agent and Local Agent, each with its computer and a status badge](images/phone-agents.png)
+| Badge | Meaning |
+| --- | --- |
+| **Needs you** | It waits for your answer |
+| **Live** | The agent is working |
+| **Done** | The last work is finished. You can still write to it unless it was ended |
+| **Stopped** | It was stopped before it finished |
+| No badge | Nothing is happening. You can write to it |
 
-*The agents list (demo data).*
+## The conversation
 
-![Claude Code agent screen in demo mode: type, host, status and active sessions, then capabilities such as read and edit files, shell commands and plan mode](images/phone-agent-detail.png)
+![A conversation with ten numbered markers](images/app-conversation-parts.webp)
 
-*An agent's details and capabilities (demo data).*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Back | Returns to the list |
+| 2 | Title | The session's name, the agent and the computer |
+| 3 | Badge | The state |
+| 4 | Three dots | Opens the [session menu](#the-session-menu) |
+| 5 | Your message | What you asked |
+| 6 | **Thought** | What the agent was thinking. Tap to open |
+| 7 | Camera | [Attach a photo](Voice-typing-and-photos#attach-a-photo), where the agent takes pictures |
+| 8 | Message box | Write the next message |
+| 9 | Microphone | [Say it](Voice-typing-and-photos) |
+| 10 | **Stop** or **Send** | Stops the work while the agent is busy. Sends your message otherwise |
 
-![Claude Code agent screen on a paired phone: type, host, status, active sessions, a Start Session button and the demo-app workspace with Files, Changes and Terminal buttons](images/phone-agent-live.png)
+Every action of the agent has its own card. Tap a card to open it.
 
-*A real Claude Code agent and its allow-listed workspace.*
+![A finished conversation with five numbered markers](images/app-conversation-finished.webp)
 
-![Lower part of the Claude Code agent screen: Start Session, the demo-app workspace with Files, Changes and Terminal, no sessions yet and no recent activity](images/phone-agent-workspace.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Thought** | The thinking, closed |
+| 2 | Action card | An opened card with what the agent ran |
+| 3 | Output | What the command answered |
+| 4 | Answer | What the agent tells you |
+| 5 | **Done** | How long it took, and the tokens used when the agent reports them |
 
-*Each workspace has Files, Changes and, when turned on, Terminal.*
+A card can also say **Failed** or **Denied**. A failed command is not always a problem. Agents often try something else after it.
 
-**Sessions** lists every session. Filter by **All**, **Running**, **Waiting** or **Completed**, or search.
+![A failed command with four numbered markers](images/app-command-failed.webp)
 
-![Sessions list in demo mode with filters, a New task button and sessions marked Needs you and Live](images/phone-sessions.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Failed** | The command ended with an error |
+| 2 | **Input** | What was run |
+| 3 | Output | Why it failed. Here the folder existed already |
+| 4 | Next request | The agent tries again and asks again |
 
-*The sessions list (demo data).*
+## The agent's plan
 
-## Several computers
+Some agents show a list of steps and tick them off as they work.
 
-From version 0.4.0 one phone can stay connected to several computers. To add one, open **Profile**, **Your computers**, **Add another computer** and scan its code.
+![A conversation with a plan and three numbered markers](images/app-conversation-plan.webp)
 
-- One computer is on screen at a time. Its name is at the top of Home, Sessions, Agents and Approvals. Tap the name to change to another one.
-- Everything you see and do belongs to that computer: its sessions, its agents, a new task, an answer to a request.
-- The other computers stay connected. Their notifications say which computer they come from and open the app on it. A card on Home and Approvals tells you when another computer waits for you.
+*From the demo.*
 
-Each connected computer uses a little more battery. **Disconnect** next to a computer takes only that one away.
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Thought** | Tap to read |
+| 2 | **Plan** | The steps. Done steps are crossed out. The count is at the top right |
+| 3 | **Jump to latest** | Goes back to the newest part |
 
-## Start a new task
+## Send a message
 
-1. Tap **New task** on the Sessions or Agents screen, or **Start Session** on an agent.
-2. Pick the agent.
-3. Write the first message. It is sent to the agent as soon as the session starts. The name is optional.
-4. For a live agent, pick the workspace (one of the folders you allow-listed on the PC) and, where offered, the model.
-5. Tap **Start session**.
+1. Tap the message box and write. The box grows as you type.
+2. Tap **Send**.
 
-![New task screen for a live Claude Code agent with task title, first message, the demo-app workspace selected and a model picker with Default, Sonnet, Opus and Haiku](images/phone-new-task-live.png)
+What happens while the agent is still working depends on the agent. The box tells you:
 
-*A new Claude Code task. Claude Code starts only in folders allow-listed on your PC.*
+| Text | Meaning |
+| --- | --- |
+| "Joins the current turn" | The agent reads your message while it works |
+| "Waiting, goes in next" | It is sent when the current work is done |
+| No sending until the work is done | Hermes, Goose, Copilot and Crush. Wait, or tap **Stop** first |
 
-## Follow a live conversation
+Type `/` to see the agent's own commands, where it has them. Commands that would switch off approvals are refused.
 
-For Claude Code, Codex, OpenCode and Antigravity sessions, the session screen is a live conversation: the agent's text as it streams, its reasoning (shown as "Thought", collapsed), tool cards with their input, output and diffs, and the agent's plan.
+## Stop the work
 
-![A Claude Code conversation: the request, collapsed reasoning, and a plan with three steps done and the billing tests in progress](images/phone-conversation-plan.png)
+Tap **Stop**. The agent ends what it is doing. The session stays open for your next message.
 
-*The agent's plan and reasoning as it works (demo data).*
+## The session menu
 
-The session has one row at the top. The three dots open its menu, with **Files**, **Changes** and the session's settings. What you find there depends on the agent:
+Tap the three dots at the top right.
 
-- **MCP** shows how many MCP servers are connected. Tap it to see them, sign in, or reconnect one. Adding or removing servers stays on the PC.
-- **Permission mode** switches between **Ask before edits**, **Accept edits** (file edits apply without asking; commands still ask) and **Plan** (read and plan only until you approve the plan). Modes that bypass permissions are never offered.
-- **Allow everything** stops the approval requests for this session. See [Approvals](Approvals#stop-asking-in-one-session).
-- **Sub-agents and tasks** shows who works for a Claude Code session. See [Sub-agents and tasks](#sub-agents-and-tasks).
-- **Model**, **context** use, **rename** and **End session**, where the agent supports them.
+![The session menu with seven numbered markers](images/app-session-menu.webp)
 
-![A bottom sheet titled Permission mode with Ask before edits, Accept edits and Plan, each with a one-line description](images/phone-permission-mode.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Allow everything** | This session stops asking. Read [Approvals](Approvals#allow-everything-in-one-session) first |
+| 2 | **Files** | [Look at the folder](Files-and-changes) |
+| 3 | **Changes** | [Review, commit and push](Files-and-changes#review-the-changes) |
+| 4 | **Permission mode** | [What the agent asks about](#permission-mode) |
+| 5 | **Model** | The model it uses from your next message on |
+| 6 | **Rename** | [Change the name](#rename-a-session) |
+| 7 | **End session** | [Finish it for good](#end-a-session) |
 
-*Permission modes for a Claude Code session.*
+You only see what the agent supports. Other rows can be **MCP servers** (which ones are connected), **Context used** (how full the agent's memory is) and [**Sub-agents and tasks**](Sub-agents-and-tasks) (Claude Code only).
 
-![A bottom sheet titled MCP servers listing one server, github, as Connected, with a note that adding or removing servers stays on the PC](images/phone-mcp-servers.png)
+## Permission mode
 
-*MCP server status.*
+![The permission mode choices with three numbered markers](images/app-permission-mode.webp)
 
-### Send, stop and end
+*From the demo, with a Claude Code session.*
 
-- Type in the message box and tap **Send**. The box is one line and grows as you write, up to five lines. A message sent while the agent is working joins the current turn (or, for OpenCode, runs as its own turn afterwards).
-- Tap the microphone to say the message instead of typing it. The words appear in the box and nothing is sent until you tap **Send**. See [Privacy and security](Privacy-and-security#the-microphone).
-- You can attach photos from the camera and run the agent's slash commands, where the agent supports them.
-- **Stop** interrupts the current turn. The session stays open for your next message.
-- **End session** ends it (asks first). Not every agent can be ended from the phone.
+| # | Mode | What the agent does |
+| --- | --- | --- |
+| 1 | **Ask before edits** | Asks before editing files or running commands |
+| 2 | **Accept edits** | Edits files without asking. Commands still ask |
+| 3 | **Plan** | Reads and plans only. Nothing changes until you approve the plan |
 
-### Sub-agents and tasks
+Not every agent has all three. The [table of agents](Agents#compare-the-agents) shows which. Modes that never ask are not offered on the phone.
 
-From version 0.4.0 the menu of a Claude Code session has **Sub-agents and tasks**. It shows:
+## Rename a session
 
-- the sub-agents: what each one does, how long it has been working and how it ended. Tap one to read its conversation;
-- commands running in the background, and messages planned for later;
-- the hooks and commands the session has. Of a hook you see only the name of its program, because the full command can hold a password.
+1. Tap the three dots, then **Rename**.
+2. Type the new name, up to 80 characters.
+3. Tap **Rename**.
 
-This is for looking only. You can't stop a sub-agent or write to it from the phone. It works for sessions started on the phone and at the computer. Codex, OpenCode and Antigravity don't show this yet.
+![The Rename session window with two numbered markers](images/app-session-rename.webp)
 
-### Sessions started on the PC
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Name | The new name. The line under it says whether it also shows in the agent on the computer |
+| 2 | **Rename** | Saves it. Grey until you change something |
 
-With Claude Code workspaces configured, the phone also lists the newest Claude Code sessions in those folders, including ones you started in a terminal or VS Code. A session that is running on the PC right now shows **Live** and streams as it runs. Your message goes into that same session: if the PC is still working, it waits until the turn ends, and the phone shows it as waiting. The open window on the PC does not show what you wrote from the phone, but Claude is told about it with your next message there. For a session of another agent that is open on the PC, the phone offers to continue in a copy instead. Codex threads in your workspaces, including the Codex app's, are listed the same way, and Antigravity's history comes from agy's own list.
+## End a session
 
-To answer the permission prompts of terminal and VS Code sessions from the phone as well, see [Approvals](Approvals#approvals-for-claude-code-sessions-started-on-the-pc).
+1. Tap the three dots, then **End session**.
+2. Tap **End session** again to confirm.
 
-## Sessions without a live conversation
+![The question before a session ends, with two numbered markers](images/app-session-end.webp)
 
-Other sessions show **Output**, **Files** and **Activity** tabs, a progress bar with the agent's steps, the last prompt, a message box and **Stop**.
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **End session** | Ends it. It takes no more messages |
+| 2 | **Cancel** | Goes back |
 
-![A running Codex session with a progress bar at 45 percent, three steps, Output, Files and Activity tabs, test output and a Stop button](images/phone-session-running.png)
+You can still read it, on the phone and on the PC. A Codex session has no **End session**.
 
-*A running session (demo data).*
+## Go on with an older session
 
-![The Files tab of a session listing one changed test file with lines added and removed](images/phone-session-files-tab.png)
+Open it from the list and write a message. The agent starts again and goes on from where it was. The first answer can take longer.
 
-*Files the session changed.*
+## Sessions you started on the PC
 
-![The Activity tab of a session with two events, an expired network request and a resumed test suite](images/phone-session-activity-tab.png)
+The phone also lists sessions from your folders that you started at the PC.
 
-*The session's activity.*
+- **Claude Code**: a session that is running on the PC shows **Live** and you can read along. Your message goes into that same session. If the PC is still working, it waits until that turn ends. The open window on the PC does not show what you wrote from the phone; Claude is told about it with your next message there.
+- **Codex**: threads from your folders are listed. If one is open in the Codex app, the phone offers to continue in a copy.
+- Other agents: the list comes from the agent's own history.
 
-## Files and changes
+When the app says "In use on" and the PC's name, tap **Continue in a copy...**. A copy starts on the phone and the original stays as it is. Antigravity, Hermes, Goose, Copilot and Crush cannot make a copy.
 
-From an agent's workspace (the agent screen, or the Files and Changes chips on a live conversation) you can browse the allow-listed folder and review its git changes. The phone never edits files.
+To answer the requests of Claude Code sessions on the PC, see [Approvals](Approvals#claude-code-sessions-started-on-the-pc).
 
-![The demo-app folder on the phone: a Changes button and the src and test folders and four files with sizes and times](images/phone-files.png)
+## Troubleshooting
 
-*Browsing a workspace, read-only.*
+| What you see | Why | What to do |
+| --- | --- | --- |
+| "This session has ended" | It was ended on the phone or the PC | Start a new task. You can still read the old one |
+| "Earlier messages are only on the computer" | The phone gets the newest part of a long conversation | Read the rest in the agent on the PC |
+| You cannot send while the agent works | This agent takes no messages during its work | Wait, or tap **Stop** |
+| "... sessions cannot be forked from the phone" | This agent cannot copy a session | Write to the session when it is no longer in use on the PC |
+| "that command switches approvals off, so it only works at the computer" | You typed a command that would stop the agent from asking | Use it at the PC if you really want it |
+| A session has a request, but no **Needs you** badge | Seen in 0.5.0 with a Goose session after the PC side had restarted | The request is still on Home and Approvals. Answer it there |
+| An unnamed Crush session is called "Untitled Session" | Crush gives it that name | Rename it |
+| An OpenCode task in a terminal does not stream | `opencode run` starts its own private server | Run `opencode run --attach http://127.0.0.1:4096 "..."` |
+| **Jump to latest** covers a line | It stays visible in some conversations | Scroll a little |
 
-![A file viewer showing invoice.js](images/phone-file-view.png)
+## Next steps
 
-*A text file opened on the phone.*
-
-![The .env file opened on the phone with a warning that every value is hidden and the value replaced by a redacted marker](images/phone-file-env-masked.png)
-
-*Every value in a `.env` file is masked before it leaves the PC. Content is also cleaned of known secret formats.*
-
-The **Changes** screen shows the branch, the changed files and their diffs. You can stage and unstage, commit with a message, pull and push:
-
-- **Pull** is fast-forward only from the branch's upstream. It never creates a merge commit or rebases.
-- **Push** sends the current branch to its upstream, never forced.
-- Both ask you to confirm. Pushes rely on a git credential helper or SSH key that already works on the PC without asking, because the companion never opens a prompt.
-- Git actions need the workspace to be the repository's root folder.
-
-![Changes screen for demo-app: branch main with no upstream, one modified file with a Stage button, a commit message box, and disabled Pull and Push buttons](images/phone-changes.png)
-
-*Changes waiting to be staged.*
-
-![The diff of src/invoice.js expanded on the Changes screen, with four lines added](images/phone-changes-diff.png)
-
-*Tap a file to see its diff.*
-
-## Terminal
-
-The terminal is **off by default**. It appears only if you turned it on on the PC (`-EnableTerminal` in the setup script, or `"terminal": {"enabled": true}` in `companion.json`).
-
-It runs one command line at a time in the workspace through the PC's shell (`cmd.exe`), **without the agents' approval prompts**. A run lasts two minutes at most, **Stop** ends it, the output is limited to 1 MiB and cleaned of known secret formats, and every run is logged on the PC. The phone keeps your last 20 command lines per workspace.
-
-![Terminal screen for demo-app with a warning that commands run on the PC without approval prompts, a command box and a Run button](images/phone-terminal.png)
-
-*The terminal warns that commands run without approval prompts.*
-
-![The terminal after running git log --oneline, showing one commit, exit code 0 and the command under Recent](images/phone-terminal-run.png)
-
-*A finished command with its output and exit code.*
-
-Only turn the terminal on if you accept that anyone holding your paired phone can run any command in those folders.
+- [Approvals](Approvals)
+- [Files and changes](Files-and-changes)

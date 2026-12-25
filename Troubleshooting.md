@@ -1,100 +1,128 @@
 # Troubleshooting
 
-## The phone says "Can't reach your computer" or "Reconnecting"
+Find what you see, read why, and try the fix. Each page of this guide also has its own table for that feature.
 
-The app keeps trying by itself. Commands you sent wait and are sent again once it reconnects.
+**Go to:** [The phone cannot reach the PC](#the-phone-cannot-reach-the-pc) · [Not allowed](#not-allowed) · [Pairing](#pairing) · [Agents and tasks](#agents-and-tasks) · [Requests and alerts](#requests-and-alerts) · [Files, git and terminal](#files-git-and-terminal) · [Voice and photos](#voice-and-photos) · [The Windows app](#the-windows-app) · [The setup script](#the-setup-script)
 
-![The phone's Home screen saying Can't reach your computer, with what to check](images/phone-cant-reach.png)
+## The phone cannot reach the PC
 
-*After about 15 seconds without an answer, the app says what to check.*
+The top of Home says "Connecting to" and the PC's name. The app keeps trying by itself. Messages you sent wait and go out when it is connected again.
 
-- Is the PC on, awake and online? In CHERNOBYL's **Settings** on the PC you can keep it from going to sleep.
-- Is CHERNOBYL open on the PC? Look for its icon next to the clock, or open it from the Start menu.
-- Is the phone on the same Wi-Fi? Away from home, the **Away from home** line in the PC window must say "Working".
-- Have you signed in to Windows since the last restart? CHERNOBYL starts after you sign in.
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| It never connected | Windows Firewall | On the PC: **Connect a phone**, **My phone doesn't connect**, **Allow in Windows Firewall** |
+| It never connected, and the firewall is allowed | Windows treats your Wi-Fi as Public | On the same page: **Open network settings**, and set your home network to Private |
+| It worked before | The PC is off or asleep | Wake it. Turn on **Keep this PC awake while CHERNOBYL is on** |
+| It worked before the PC restarted | Nobody has signed in to Windows yet | Sign in. CHERNOBYL starts after that |
+| It worked before, and the PC is on | CHERNOBYL is turned off | Look for its icon next to the clock, or open it from the Start menu |
+| It works at home only | The phone does not know the outside way | [Turn on use away from home](Remote-access#away-from-home-the-switch-in-the-windows-app) and scan a new code |
+| Phone and PC are on the same Wi-Fi and still do not see each other | A guest network keeps devices apart | Put both on your normal network |
+| The PC got a new address from the router | The code held the old address | Press **Connect a phone** and scan a new code |
 
-## The phone says "Not allowed. Scan a new code"
+To allow the port by hand, run this in an administrator PowerShell:
 
-The app stopped trying because the PC refused it.
+```powershell
+New-NetFirewallRule -DisplayName 'CHERNOBYL companion' -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private -Program "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe"
+```
+
+If you start the command-line companion yourself, it listens on the PC only, unless you add `--bind 0.0.0.0` and a token of at least 32 characters. See [Remote access](Remote-access#at-home-same-wi-fi).
+
+## Not allowed
+
+The phone says "Not allowed on" and the PC's name. It has stopped trying, because the PC refused it.
 
 | Cause | Fix |
 | --- | --- |
-| The code had expired (5 minutes) or was already used | Press **New code** on the PC and scan again. |
-| The phone was removed on the PC (4003) | Connect it again with a new code, if it should have access. |
-| CHERNOBYL was removed from the PC with its data, or moved to a new PC | Connect again with a new code. |
-| The access key was replaced, or is missing on the phone (4001) | Connect again with a new code. The code brings the key. |
-| Phone app and PC speak different versions (4002) | Update both to the latest release. |
+| The code had expired or was used before | Press **New code** on the PC and scan it |
+| The phone was removed on the PC | Scan a new code, if it should have access |
+| CHERNOBYL was removed with its data, or you have a new PC | Scan a new code |
+| The access key was replaced | Scan a new code. It brings the new key |
+| Phone and PC have versions that do not fit | [Update both](Updates-with-Obtainium) |
 
-## The Windows app says something is wrong
+## Pairing
 
-- **"CHERNOBYL can't start"**: the text under it says why. If another program uses the same port or another copy is still running, restart the PC.
-- **"No agent found"**: install Claude Code, Codex or Antigravity on this PC, sign in once, and open CHERNOBYL again.
-- **"That is a whole drive"** or **"That is your whole user folder"**: pick a project folder inside it.
-- **"The ngrok program is not on this PC"**: install ngrok and sign in to it, or leave the address empty.
-- **Away from home: "Not working right now"**: check that ngrok is signed in and that the address is yours.
+| Symptom | Fix |
+| --- | --- |
+| "This code has expired" | Press **New code**. A code works for 5 minutes |
+| "This is not a CHERNOBYL code" | Scan the code on the **Connect a phone** page |
+| "This code needs a newer CHERNOBYL app" | Update the phone app |
+| The camera does not start | Allow the camera in the phone's settings, or [paste the code](Pairing#if-you-cannot-scan) |
 
-## "Connection refused" from the phone
+More: [Pairing](Pairing#troubleshooting).
 
-- With the Windows app, open **Connect a phone**, **My phone doesn't connect**, and press **Allow in Windows Firewall**.
-- The command-line companion listens on loopback only unless told otherwise. For a phone on your network it must listen on your LAN: the setup script does this (`bind` `0.0.0.0`). By hand: `--bind 0.0.0.0 --endpoint ws://<lan-ip>:8787`.
-- A non-loopback bind **requires** a token; the companion refuses to start without one, and the token must be at least 32 characters.
-- Windows Firewall may block port 8787. The setup script adds a rule when run as administrator. Otherwise, in an administrator PowerShell:
+## Agents and tasks
 
-  ```powershell
-  New-NetFirewallRule -DisplayName 'CHERNOBYL companion' -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private -Program "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe"
-  ```
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| An agent is missing | Not installed, not ticked, or another computer is on the screen | [An agent is missing](Agents#an-agent-is-missing) |
+| "No agent is accepting tasks" | No agent is ready, or all are switched off in the app | Check **Profile**, **Agents**, then **Settings** on the PC |
+| **Offline** | CHERNOBYL cannot start the agent | Start the agent in a terminal and read what it says |
+| Your folder is not in the list | It was not added | **Settings** on the PC, **Add a folder**, **Save** |
+| "That is a whole drive" or "That is your whole user folder" | Such folders are refused | Choose a project folder |
+| "too many open ... sessions" | The agent has its limit of open sessions | [End one](Sessions#end-a-session) |
+| "wait a few seconds before starting another session" | Two starts at once | Try again after five seconds |
+| "... is a shell script; set "binary" to the program itself" | CHERNOBYL found a script, not the program | [Name the program by hand](Agents#add-an-agent-by-hand) |
+| The first start takes long | The agent unpacks or loads | Wait up to 100 seconds |
+| "Not sure it worked" | The connection dropped while sending | Look in **Sessions** before you try again |
+| An OpenCode task in a terminal does not stream | It runs on its own private server | `opencode run --attach http://127.0.0.1:4096 "..."` |
 
-  The rule covers Private networks. If Windows treats your Wi-Fi as Public, the phone cannot connect.
+Each agent has its own table: [Claude Code](Agents#claude-code), [Codex](Agents#codex), [OpenCode](Agents#opencode), [Antigravity](Agents#antigravity), [Hermes](Agents#hermes), [Goose](Agents#goose), [Copilot](Agents#github-copilot-cli), [Crush](Agents#crush).
 
-## The phone connects but commands are refused
+## Requests and alerts
 
-Beyond loopback a token alone is not enough: the phone must complete the encrypted handshake from pairing. Pair the phone with a QR code from `--pair`.
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| The agent acts without asking | **Allow everything** is on, a saved rule allows it, or the agent does not ask about it | See [Approvals](Approvals#troubleshooting). For Hermes, [change one setting](Agents#hermes) |
+| "No answer needed any more" | It expired or was answered elsewhere | Nothing to do |
+| VS Code or terminal requests do not reach the phone | The option is off | [Turn it on](Approvals#claude-code-sessions-started-on-the-pc) |
+| No alerts | They are off, or Android stopped the app | [Notifications](Notifications-and-background#troubleshooting) |
+| No alerts after a restart of the phone | The app has not been opened since | Open it once |
+| A session has a request but no **Needs you** badge | Seen in 0.5.0 after a restart of the PC side | Answer it on Home or Approvals |
 
-## Windows says "Windows protected your PC"
+## Files, git and terminal
 
-The file is not code-signed, so SmartScreen warns on first run. [Check the checksum](Checking-downloads), then click **More info** and **Run anyway**, or unblock the file in its Properties.
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| "Git said" and something about your name and email | Git does not know who you are | [Set both once](Files-and-changes#troubleshooting) |
+| The push is refused | The online branch is ahead | **Pull**, then **Push** |
+| "No change history here" | Not a git project | Run `git init` on the PC, if you want one |
+| Values show as hidden | They are secrets | This is on purpose |
+| "The terminal is off on" and the PC's name | Off until you turn it on | [Terminal](Terminal#turn-it-on) |
 
-## The setup script fails
+## Voice and photos
 
-- **"No companion exe at ..."**: pass `-Exe` with the path to the downloaded companion.
-- **"Workspace folder does not exist"**: every `-Workspaces` folder must exist.
-- **"The companion did not come up"**: run the installed exe in a terminal to see why: `& "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe"`.
-- **"No LAN IPv4 address with a default gateway found"**: the PC needs a network connection with a gateway for the QR address.
-- **A warning that `claude` (or `agy`) is not on PATH**: install that agent and sign in once before you start sessions.
-- **"Tunnel check failed"**: run ngrok once in a terminal to see why. Run `ngrok config add-authtoken` first if you have not.
+| Symptom | Fix |
+| --- | --- |
+| "CHERNOBYL may not use the microphone" | Tap **Settings** and allow the microphone |
+| "Nothing was heard. Try again" | Speak right after you tap |
+| "Speech recognition needs the internet right now" | Connect, or install your language on the phone |
+| No camera button | This agent or model takes no pictures |
 
-## The companion refuses to start a workspace
+More: [Voice typing and photos](Voice-typing-and-photos#troubleshooting).
 
-Drive roots, your user-profile folder and any folder that contains the CHERNOBYL data folder are refused. For Claude Code a bad folder leaves the entry without driven sessions; for Codex a bad folder stops the companion from starting. Pick a project folder instead.
+## The Windows app
 
-## No Claude Code, Codex or Antigravity sessions on the phone
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| "Windows protected your PC" | Not code-signed | [Check the file](Checking-downloads), **More info**, **Run anyway** |
+| "CHERNOBYL can't start" | The text under it says why. Often the port is in use | Restart the PC |
+| "No agent found" | None of the known agents is installed | [Set up an agent](Agents#set-up-an-agent) |
+| "The ngrok program is not on this PC" | ngrok is not installed | Install it and sign in, or leave the address empty |
+| **Away from home** says "Not working right now" | No way to the Tor network or to ngrok | [Remote access](Remote-access#troubleshooting) |
 
-- Sign in to the agent on the PC once (`claude`, `codex login`, or `agy`).
-- Check that the folder is in the agent's `workspaces` in `companion.json`.
-- Codex: leave `binary` out. The companion finds `codex.exe` on PATH or in the Codex app's install; the npm `codex.cmd` shim is refused.
-- Antigravity runs commands through PowerShell found on PATH. A companion started with a PATH that lacks `WindowsPowerShell\v1.0` makes every approved command fail.
-- A Claude Code session written in the last 2 minutes on the PC is not resumed from the phone; you can fork it instead.
+## The setup script
 
-## An OpenCode task in a terminal does not stream to the phone
-
-A plain `opencode run "..."` starts its own private server, so the phone sees it only at the companion's next check (within 15 seconds) and does not stream it. Run it through the server the companion watches:
-
-```bash
-opencode run --attach http://127.0.0.1:4096 "..."
-```
-
-## No alerts in the background
-
-See [Notifications and background](Notifications-and-background). Alerts stop while the connection is down, after you swipe the app away from recent apps, and after a phone restart until you open the app.
-
-## A console window flashes at login
-
-Older autostart entries did this. Run `--install-autostart` again: it now starts the companion with `--background`, without a window.
+See [Set up with the script](Set-up-with-the-script#troubleshooting). If a black window flashes when you sign in, run `--install-autostart` again: older versions started with a window.
 
 ## Move to a new PC
 
-A backup restored on another PC cannot use the old pairing keys, because Windows protects them for that PC and user. Install CHERNOBYL on the new PC and connect the phone again.
+Install CHERNOBYL on the new PC and connect the phone again. Old keys do not work there, because Windows protects them for the old PC.
 
 ## Still stuck
 
-Look at the companion's health on the PC (`http://127.0.0.1:9487/health` and `/adapters`, loopback only), or open an issue on [GitHub](https://github.com/NDcompany/Chernobyl/issues). Never paste your token, pairing payload or control key into an issue.
+1. Note the versions: the phone app's is at the bottom of **Profile**.
+2. Open **Profile**, **Connection details** on the phone.
+3. On the PC, open `http://127.0.0.1:9487/health` and `http://127.0.0.1:9487/adapters` in a browser. They show the state of CHERNOBYL and of each agent, on that PC only.
+4. Open an issue on [GitHub](https://github.com/NDcompany/Chernobyl/issues) and say what you did and what you saw.
+
+Never put a pairing code, access token or control key in an issue or a picture.

@@ -2,7 +2,7 @@
 
 CHERNOBYL is local-only. There is no CHERNOBYL cloud, account, relay, hosted database, analytics, crash reporting or telemetry. Data moves only between your PC and your paired phone, over a connection that is end-to-end encrypted after pairing. Away from home it goes directly between the two, or through a service you switched on yourself, such as the Tor network or ngrok, which carries it but cannot read it. See [Remote access](Remote-access). Nothing is sent to N&D Co., because there is no server to send it to.
 
-The agents you connect still send your prompts to their own providers under those providers' terms, as they do when you use them at the desk: Anthropic for Claude Code, OpenAI for Codex, Google for Antigravity. Each agent keeps its own data under its own policy.
+The agents you connect still send your prompts to their own providers under those providers' terms, as they do when you use them at the desk: Anthropic for Claude Code, OpenAI for Codex, Google for Antigravity, GitHub for Copilot, and the provider you chose in OpenCode, Hermes, Goose or Crush. Each agent keeps its own data under its own policy.
 
 The full list of what is stored, where and for how long is in the repository's [privacy document](https://github.com/NDcompany/Chernobyl/blob/main/docs/PRIVACY.md).
 
@@ -34,11 +34,13 @@ Everything lives in `%APPDATA%\CHERNOBYL` (or `CHERNOBYL_HOME`).
 | Data | Kept |
 | --- | --- |
 | Settings (`companion.json`) | Until you change or delete it |
+| Your name, a small copy of your picture and your theme (`profile.json`) | Until you change them on the phone or delete the file |
+| The names you gave to sessions (`titles-<agent>.json`) | The newest 500 |
 | Control key (`control.key`), used by `--pair` and `--revoke` to talk to the running companion, in plain text | Until you delete it; recreated at the next start |
 | Commands from the phone, including the prompts you send and deny reasons | Newest 5,000 |
 | Events sent to the phone, and approvals | Newest 5,000, and no older than 7 days |
 | Pairing offers | 5 minutes |
-| Paired phones and their keys (protected by Windows) | Until revoked and removed |
+| Paired phones, their names and their keys (protected by Windows) | Until revoked and removed |
 | Audit log (start, stop, pairing, problems) | Newest 1,000 entries |
 
 What the PC does **not** store: the access token (it is an environment variable), your agents' conversation history (that stays in each agent's own files), or file contents.
@@ -61,9 +63,13 @@ If you set an OpenCode password in `companion.json` it is stored in plain text. 
 
 Notifications are created by the app on the phone. There is no push service, so notification content never leaves the device.
 
+## Your name and your picture
+
+What you type under **You and this phone** goes to your own computers and to your other phones, and nowhere else. See [Your name and phone name](Your-name-and-phone-name).
+
 ## The microphone
 
-The microphone button uses your phone's own speech service, which on most phones is Google's. If your language is installed on the phone, the sound stays on it. If not, that service may send the sound to its servers. The app says so and asks before the first use. CHERNOBYL keeps no sound, and the words go to your computer only when you tap **Send**.
+The microphone button uses your phone's own speech service, which on most phones is Google's. If your language is installed on the phone, the sound stays on it. If not, that service may send the sound to its servers. The app says so and asks before the first use. CHERNOBYL keeps no sound, and the words go to your computer only when you tap **Send**. The Android 4.4 app uses the tablet's own speech screen in the same way.
 
 ## Accounts and limits
 
@@ -92,7 +98,23 @@ The terminal is off unless you turn it on. When it is on, the command line you r
 
 ## Known limits
 
-- Most testing is done on emulators, and the app is in use on one real phone. Battery settings of other phone makers and the direct connection on mobile networks are not yet confirmed.
+- Most testing is done on emulators, and the app is in use on one real phone. Battery settings of other phone makers, the direct connection on mobile networks and version 0.5.0 of the Android 4.4 app on a real tablet are not yet confirmed.
+- Which actions an agent asks about is the agent's own decision. Hermes runs most commands without asking unless you [change one setting](Agents#hermes).
 - No independent security assessment has been done. Automated tests and our own review are not a substitute for one.
 - The Windows companion is not code-signed. [Check its checksum](Checking-downloads) before you run it.
 - The Android app includes Google's ML Kit barcode scanner, which the camera library uses to read the QR code, and Google Play services libraries that the notifications library brings in.
+
+## Common questions about safety
+
+| Worry | Answer |
+| --- | --- |
+| I lost my phone | On the PC, open CHERNOBYL and press **Remove** next to it. Do this on every PC it was connected to |
+| Somebody saw my pairing code | A used or expired code is worthless. If it was fresh, look at **Your phones** on the PC and remove any phone you do not know |
+| Somebody saw my access token | Run the setup script with `-NewToken`, or see [Set up with the script](Set-up-with-the-script#setup-switches). A token alone cannot run commands |
+| Someone else uses my phone | They can answer requests while the phone is unlocked. Use a screen lock |
+| I want to report a security problem | Read the [security policy](https://github.com/NDcompany/Chernobyl/security/policy) and do not post details in a public issue |
+
+## Next steps
+
+- [Pairing: remove a phone](Pairing#remove-a-phone)
+- [Remote access](Remote-access)

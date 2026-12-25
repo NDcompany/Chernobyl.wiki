@@ -1,68 +1,70 @@
 # CHERNOBYL user guide
 
-CHERNOBYL is a free, open-source Android app to watch, steer and approve the AI coding agents running on your Windows PC: Claude Code, Codex, OpenCode and Google Antigravity.
+CHERNOBYL lets you use the AI coding agents on your Windows PC from your Android phone. You start tasks, follow the work, and answer when an agent asks whether it may run a command or change a file. It is free and open source.
 
-The phone talks to the CHERNOBYL app on your own PC. There is no cloud server, account or relay in between, and everything after pairing is encrypted end to end. When an agent stops to ask whether it may run a command or edit a file, the request appears on your phone with the exact command and its risk, and you approve or reject it there. The PC enforces every decision.
+It works with Claude Code, Codex, OpenCode, Antigravity, Hermes, Goose, GitHub Copilot CLI and Crush. The agents run on your PC with your own accounts. The phone talks to your PC directly or over a way you choose, encrypted from end to end. There is no CHERNOBYL server.
 
-![The CHERNOBYL window on the PC: Ready, a Connect a phone button, one phone and the Away from home line](images/windows-app-home.png)
+![The app's Home with six numbered markers](images/app-home.webp)
 
-*CHERNOBYL on the PC.*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Computer | The PC you are looking at |
+| 2 | Profile | You, your computers and all settings |
+| 3 | Search | Finds agents and sessions |
+| 4 | **Waiting for you** | Requests that need an answer |
+| 5 | **Review all** | Every waiting request |
+| 6 | Tabs | [The five parts of the app](The-app-at-a-glance) |
+
+**New here?** Follow the [Quick start](Quick-start). It takes about ten minutes.
+
+## What do you want to do?
+
+| I want to | Read |
+| --- | --- |
+| Set everything up | [Quick start](Quick-start), [Install the app](Install-the-app), [Install on your PC](Install-the-companion), [Pairing](Pairing) |
+| Look around without a PC | [Using demo mode](Using-demo-mode) |
+| Know what each button does | [The app at a glance](The-app-at-a-glance) |
+| Give an agent something to do | [Start a task](Start-a-task) |
+| Follow, steer, stop, rename or end the work | [Sessions](Sessions) |
+| Answer a request, or let one session run freely | [Approvals](Approvals) |
+| Approve a plan, or see who allowed what | [Plans and audit](Plans-and-audit) |
+| Read files, commit and push | [Files and changes](Files-and-changes) |
+| Run a command myself | [Terminal](Terminal) |
+| Speak instead of type, or send a photo | [Voice typing and photos](Voice-typing-and-photos) |
+| Get alerts, or find out why they do not come | [Notifications and background](Notifications-and-background) |
+| See how much of my plan is left | [Accounts, limits and achievements](Accounts-limits-and-achievements) |
+| Use more than one phone or PC | [Several phones and computers](Several-phones-and-computers) |
+| Use it away from home | [Remote access](Remote-access) |
+| Choose or add an agent | [Agents](Agents) |
+| Use an old tablet | [Android 4.4 tablet client](Android-4.4-tablet-client) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
+
+## Before you start: agents ask in different ways
+
+An agent decides by itself what it asks you about. **Hermes runs most commands without asking** unless you change one setting on the PC. Read [Agents](Agents) before you use it.
 
 ## What you need
 
-- An Android phone on Android 7.0 or later, or an Android 4.4 tablet for the separate tablet client.
-- A Windows PC with at least one agent installed and signed in: Claude Code, Codex, OpenCode or Antigravity.
-- Your phone and PC on the same Wi-Fi. Away from home you also need your own ngrok address or Tailscale for now.
-
-## Get started
-
-1. [Install CHERNOBYL on your PC](Install-the-companion): run `CHERNOBYL-Setup.exe` and choose your folders.
-2. [Install the app](Install-the-app) on your phone.
-3. [Scan the code](Pairing) that the PC shows. You do this once.
-
-You can [check the downloads](Checking-downloads) against the published checksums first.
-
-Want to look around first? [Use demo mode](Using-demo-mode): no PC needed.
-
-## Using CHERNOBYL
-
-- [Sessions](Sessions): follow agents live, send prompts, stop runs, browse files and git changes, and the optional terminal.
-- [Approvals](Approvals): answer permission requests, on the phone and for Claude Code sessions started on the PC.
-- [Plans and audit](Plans-and-audit): the agent's plan, your decision history and the settings screens.
-- [Notifications and background](Notifications-and-background): alerts and the background connection.
-- [Remote access](Remote-access): home Wi-Fi, Tailscale and tunnels.
-- [Android 4.4 tablet client](Android-4.4-tablet-client): an old tablet as a screen for your agents.
-
-## Keep it up to date and safe
-
-- [Updates with Obtainium](Updates-with-Obtainium)
-- [Checking downloads](Checking-downloads)
-- [Privacy and security](Privacy-and-security)
-
-## Help
-
-- [Troubleshooting](Troubleshooting)
-- [FAQ](FAQ)
+- An Android phone with Android 7.0 or later, or an Android 4.4 tablet.
+- A PC with Windows 10 or 11, 64-bit, with at least one of the agents installed and signed in.
+- Phone and PC on the same Wi-Fi for the first connection.
 
 ## Downloads
 
-Everything is on the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest):
+Everything is on the [latest release](https://github.com/NDcompany/Chernobyl/releases/latest). You can [check the files](Checking-downloads) before you open them.
 
 | File | What it is |
 | --- | --- |
-| `CHERNOBYL-Setup.exe` | The Windows app, Windows 10 or 11 |
-| `chernobyl-0.4.0-android.apk` | The phone app, Android 7.0 or later |
-| `chernobyl-kitkat-0.4.0-android4.4.apk` | The tablet client, Android 4.4 |
-| `chernobyl-companion-0.4.0-windows-x64.exe` | The command-line companion on its own, for [the script](Set-up-with-the-script) |
+| `CHERNOBYL-Setup.exe` | The Windows app |
+| `chernobyl-0.5.0-android.apk` | The phone app, Android 7.0 or later |
+| `chernobyl-kitkat-0.5.0-android4.4.apk` | The tablet app, Android 4.4 |
+| `chernobyl-companion-0.5.0-windows-x64.exe` | The command-line program on its own, for [the script](Set-up-with-the-script) |
 | `SHA256SUMS.txt` | Checksums of the other files |
 
-CHERNOBYL is published only on GitHub Releases. It is not on Google Play, F-Droid or IzzyOnDroid.
+## About this guide
 
-## Good to know
-
-- CHERNOBYL is an independent project, not made by or affiliated with Anthropic, OpenAI or Google.
-- The app is tested on emulators and is in use on one physical Android phone. Other phones have not been tested.
-- No independent security assessment has been done yet.
-- The Windows app is not code-signed, so Windows SmartScreen warns before the first run.
-
-About the screenshots: every agent, session and approval shown in this guide is demo data or a sample project made for the guide. Nothing comes from a real project. Versions 0.2.0 and 0.3.1 renamed several buttons and made the headers and the message box smaller, so some pictures still show the older look. The text describes 0.3.1.
+- It describes version 0.5.0. Labels in **bold** are written as they are in the app.
+- The red numbers in the pictures belong to the table below each picture.
+- The computers, folders and sessions in the pictures are samples made for this guide. "STUDIO-PC" and "OFFICE-PC" are not real people's computers.
+- The pictures of the Windows app are from an earlier version. The text says what is different.
+- CHERNOBYL is an independent project, not made by or affiliated with the makers of the agents.

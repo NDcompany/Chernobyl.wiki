@@ -1,116 +1,186 @@
 # Approvals
 
-When an agent wants to run a command, edit a file or open a network connection, it can stop and ask. CHERNOBYL puts that request on your phone with the exact command and its risk, and you answer there.
+When an agent wants to run a command or change a file, it can stop and ask. The request comes to your phone with the exact command. The PC enforces your answer, not the phone.
 
-Your answer goes back to the companion on the PC, which checks it before the agent continues. The PC enforces every decision, not the phone. A request that has expired can no longer be approved, on either side.
+> **Not every agent asks about everything.** Hermes runs most commands without asking unless you change one setting. Crush does not ask for a short list of read-only commands. See [how each agent asks](Agents#compare-the-agents).
 
-## The Approvals tab
+## Where requests appear
 
-The **Approvals** tab lists every request waiting for you, newest first, with the agent, host and session, a risk label (**Low**, **Medium** or **High risk**), the exact command and how long is left. The tab's badge counts them.
+- As an [alert](Notifications-and-background) on the phone.
+- On **Home**, under **Waiting for you**.
+- On the **Approvals** tab.
+- Inside the conversation, at the action it is about.
 
-![Approvals tab listing a high risk shell command from Claude Code and a medium risk npm install from OpenCode, each with the exact command and time left](images/phone-approvals.png)
+![The Approvals tab with six numbered markers](images/app-approvals.webp)
 
-*Requests waiting for an answer, with their risk and time left (demo data).*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | Agent and session | Who asks |
+| 2 | Command or file | What it wants to do |
+| 3 | Risk | See the table below |
+| 4 | "Expires in" | How long the request waits |
+| 5 | **Decided** | What was answered before |
+| 6 | Number on the tab | How many requests wait |
 
-![Approvals tab on a phone paired with a companion serving demo data: a medium risk npm install and a low risk file write](images/phone-companion-demo-approvals.png)
+| Risk | Usually |
+| --- | --- |
+| **High risk** | A command |
+| **Medium risk** | A change to a file, opening a web address, or another tool |
+| **Low risk** | Reading and searching |
 
-*A low risk request (writing a file) next to a medium risk one.*
+The label only goes by the kind of action. It does not know what a command does. Always read the command.
 
 ## Answer a request
 
-Tap a request to see it in full: why the agent asks, the exact command, the folder and the time left.
+Tap the request. The conversation opens at that place.
 
-![Approval request screen: Open network connection, High risk, from Codex, with why the agent asks and the exact GET request](images/phone-approval-request.png)
+![A request in the conversation with six numbered markers](images/app-request-in-conversation.webp)
 
-*An approval request in full.*
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Needs you** | The session waits |
+| 2 | Card header | The kind of action |
+| 3 | Command | Exactly what will run, and the folder under it |
+| 4 | **Allow** | Runs it this one time |
+| 5 | **Deny** | It does not run. The agent is told and may try another way |
+| 6 | **Stop asking in this session** | [Allows everything](#allow-everything-in-one-session) from now on |
 
-![The decision part of the approval request: Approve Once and Reject buttons, and a separate Approve for Session action](images/phone-approval-request-decision.png)
+You then see "Allowed once" or "Denied". An agent may ask again for the same command after a denial.
 
-*Approve once, reject, or approve for the whole session.*
+## A request to change a file
 
-- **Approve Once** lets this exact command run one time. The next ask is a new request.
-- **Reject** stops the action. The agent adapts or stops the task.
-- **Approve for Session** is a separate action: the same command stays allowed until the session ends, with no further prompts for it.
+![A request to change a file with five numbered markers](images/app-request-file-change.webp)
 
-![The Approvals tab with a toast reading Approved for this run](images/phone-approved-toast.png)
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **Edit** | The agent wants to change a file |
+| 2 | File | Its name, and how many lines are added and removed |
+| 3 | The change | Lines with + are new, lines with - go away |
+| 4 | **Allow** | Makes this change |
+| 5 | **Deny** | Leaves the file as it is |
 
-*A confirmation after you decide.*
+## More answers
 
-## Stop asking in one session
+Some agents offer more than Allow and Deny. Tap **More...** to see them.
 
-From version 0.3.1 you can let one session run without asking you. Open the session, tap the three dots and turn on **Allow everything**, or tap **Stop asking in this session** on a request. The app asks you to confirm.
+![More answers to a request with three numbered markers](images/app-more-options.webp)
 
-- **It covers that session only**, and it is off until you turn it on. While it is on, the session's header says "Allows everything". You turn it off in the same menu.
-- **It stays on until you turn it off**, also after the PC restarts and while your phone is offline.
-- **The agent can then do anything it could do after your tap**, such as deleting files or pushing code. Use it for work you would have said yes to anyway.
-- **Questions and plans still come to you**, and so does a request that only offers a permanent rule.
-- Each request is approved once and recorded on the PC. No rule is saved, and no permission mode or settings file is changed.
-- It also works for Claude Code sessions in a terminal or VS Code on the PC, when the approval hook below is installed.
-- An agent that another agent starts, for example `agy` run by Claude, still follows its own settings and may refuse a command by itself.
+*From the demo, with a Claude Code session.*
 
-Both the phone app and the Windows app must be 0.3.1 or newer. It has been tested with Claude Code, not yet with Codex, OpenCode or Antigravity.
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | **More...** | Opens the extra answers |
+| 2 | Always allow | Saves a rule on the PC, so this kind of command is not asked again. The text under it names the file |
+| 3 | **Deny and tell Claude why** | Your reason goes to the agent, so it can do it another way |
 
-## Approvals inside a live conversation
-
-In a live Claude Code, Codex, OpenCode or Antigravity conversation, the request appears inside the tool card, with the agent's own options. **Allow** and **Deny** are always there; **More** shows the rest.
-
-![A Claude Code conversation waiting for approval to run npm test with Allow, Deny and More buttons](images/phone-conversation-approval.png)
-
-*A request inside the conversation, with the command, folder and the agent's reason.*
-
-![The More options opened: always allow npm test in this project, which saves a rule on the PC, and deny and tell Claude why](images/phone-conversation-approval-options.png)
-
-*More answers: a saved rule for the project, or a deny with a reason the agent reads.*
-
-What the options can be, depending on the agent:
-
-| Agent | Options on the phone |
+| Agent | Answers you can give |
 | --- | --- |
-| Claude Code | Allow once, allow for the session, a saved rule after a confirm that names the rule and the file it goes in, or deny with a reason |
-| Codex | Exactly the options Codex lists, such as allow, a proposed command rule that stays in force, deny, and stop; file changes can also be allowed for the session |
-| OpenCode | Allow once, always allow the offered pattern until OpenCode restarts, or deny with an optional reason |
-| Antigravity | Allow once or deny. Antigravity's "always" options are never offered, and the companion never changes agy's settings |
+| Claude Code | Allow, deny, deny with a reason, allow for this session, save a rule |
+| Codex | What Codex itself offers, such as allow, a rule for this kind of command, deny, stop |
+| OpenCode | Allow, always allow until OpenCode restarts, deny with a reason |
+| Antigravity, Hermes, Goose, Copilot, Crush | Allow once or deny. Their "always" answers are never shown on the phone |
 
-Questions an agent asks (for example OpenCode's question tool) are answered in the same place.
+## The request page
 
-When a session is waiting, its screen shows a banner that leads to the request.
+A request without a live conversation opens on its own page. This happens for Claude Code sessions in a terminal or VS Code on the PC, and in the demo.
 
-![A session screen with an Approval needed banner for npm run check above the session's steps](images/phone-session-approval-needed.png)
+![The request page with seven numbered markers](images/app-request-page.webp)
 
-*A session waiting for your approval.*
+*From the demo.*
+
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | What it is | The action, the agent, the session and the risk |
+| 2 | **Why it asks** | The agent's own reason |
+| 3 | Command | Exactly what will run |
+| 4 | "Expires in" | Time left |
+| 5 | **Allow for this session** | The same command runs without asking until the session ends |
+| 6 | **Allow** | This one time |
+| 7 | **Deny** | Not at all |
+
+## Questions and plans
+
+An agent can also ask you a question or show you a plan.
+
+- A question has choices. Tap one, or **Other answer...** to write your own.
+- A plan can be approved or sent back.
+
+These always come to you, also when **Allow everything** is on.
+
+## Allow everything in one session
+
+With this on, one session stops asking. The agent can then run commands and change or delete files without you. Use it for work you would have said yes to anyway.
+
+1. Open the session and tap the three dots.
+2. Turn on **Allow everything**. You can also tap **Stop asking in this session** on a request.
+3. Read the text and tap **Allow everything**.
+
+![The question before everything is allowed, with four numbered markers](images/app-allow-everything-confirm.webp)
+
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | What it can do | The agent acts without asking |
+| 2 | Limits | Only this session. Questions and plans still come |
+| 3 | **Allow everything** | Turns it on. A request that is waiting is allowed at once |
+| 4 | **Cancel** | Changes nothing |
+
+![A session that allows everything, with two numbered markers](images/app-allow-everything-on.webp)
+
+| # | Area | What it is for |
+| --- | --- | --- |
+| 1 | "Allows everything" | Stays at the top while it is on |
+| 2 | Switch | Turns it off again |
+
+- It covers this one session only.
+- It stays on until you turn it off, also after the PC restarts and while your phone is offline.
+- Every action it allows is recorded on the PC.
+- A request that only offers a permanent rule still comes to you.
+- An agent started by another agent follows its own settings.
 
 ## How long a request waits
 
-- Live requests from the agents wait up to **24 hours** (none of the agents expires its own requests).
-- Demo requests expire after **2 minutes**.
-- An expired request shows as expired and can no longer be decided.
+- A live request waits up to 24 hours. After that it can no longer be answered.
+- Requests from Claude Code sessions in a terminal or VS Code wait 120 seconds on the phone. Then the PC asks as usual.
+- Some demo requests end after 2 minutes.
 
-## Approvals for Claude Code sessions started on the PC
+When you have several phones, the first answer counts. The others show who answered. See [Several phones and computers](Several-phones-and-computers#who-answers-first).
 
-Claude Code sessions you start yourself in a terminal or VS Code can ask your phone too. Install the approval hook once on the PC:
+## Claude Code sessions started on the PC
+
+Claude Code in a terminal or VS Code can ask your phone too.
+
+1. On the PC, open CHERNOBYL and press **Settings**.
+2. Tick **When Claude Code on this PC asks for permission, ask my phone too** and press **Save**.
+
+With the script, use `-PhoneApprovals`, or run:
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --install-hooks
 ```
 
-or tick **When Claude Code on this PC asks for permission, ask my phone too** in the Windows app, or pass `-PhoneApprovals` to the setup script. The hook is added to `%USERPROFILE%\.claude\settings.json`, after a backup to `settings.json.chernobyl-backup`.
+This adds a hook to `%USERPROFILE%\.claude\settings.json` and keeps a copy of the old file. `--uninstall-hooks` takes it out again. `--install-hooks --timeout <seconds>` changes the 120 seconds.
 
-- The phone gets **Allow** or **Deny** for those prompts while it is connected, for sessions in your allow-listed folders.
-- If the phone does not answer within **120 seconds**, or no phone is connected, the PC asks as usual, unless you turned on [Approve everything](#stop-asking-in-one-session) for that session. `--install-hooks --timeout <seconds>` changes the wait.
-- Questions and plan approvals of PC sessions stay on the PC.
+- It works for sessions in the folders you added.
+- When no phone is connected, the PC asks as usual.
+- Questions and plans of these sessions stay on the PC.
 
-To remove the hook:
+## What the phone can never do
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\CHERNOBYL\chernobyl-companion.exe" --uninstall-hooks
-```
+Modes that switch an agent's questions off are not offered on the phone, and commands that do so are refused. Adding a folder still means trusting it: see [Install on your PC](Install-the-companion#adding-a-folder-means-trusting-it).
 
-## What is never reachable from the phone
+## Troubleshooting
 
-Modes that bypass permissions are never offered on the phone. Allow-listing a folder still means trusting it: see [Install the companion](Install-the-companion#allow-listing-a-folder-means-trusting-it).
+| What you see | Why | What to do |
+| --- | --- | --- |
+| The agent ran a command without asking | The agent decided it did not need to ask, or a saved rule allows it, or **Allow everything** is on | Look for "Allows everything" at the top. For Hermes, change [one setting](Agents#hermes). For Crush, see [Crush](Agents#crush). Rules are in the agent's own settings on the PC |
+| "No answer needed any more" | It expired, or someone answered it on the PC or another phone | Nothing. The agent asks again if it still needs to |
+| The request is gone before you opened it | Another device was first | See **Decided** on the Approvals tab. It names the device |
+| You allowed it and nothing happens | The agent is slow, or it asks again for the next step | Look at the bottom of the conversation. "Waiting for you" means there is a new request |
+| It keeps asking for the same command | The command failed, or you denied it and the agent tries again | Open the card to read the output. Write a message that says what to do instead, or tap **Stop** |
+| Requests from VS Code do not come to the phone | The option is off, the folder is not on the list, or no phone was connected | Turn the option on and add the folder |
+| No alert for a request | See [Notifications](Notifications-and-background#troubleshooting) | |
 
-## On the PC
+## Next steps
 
-The companion's terminal screen (`chernobyl-companion.exe --tui`) also lists sessions and approvals on the PC: `a` approves, `x` rejects, `j` and `k` move, `r` refreshes, `?` shows help and `q` quits.
-
-Next: [Plans and audit](Plans-and-audit).
+- [Plans and audit](Plans-and-audit)
+- [Agents](Agents)

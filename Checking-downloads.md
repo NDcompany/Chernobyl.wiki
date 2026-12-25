@@ -10,9 +10,9 @@ Each line is a checksum, two spaces and a file name:
 
 ```text
 <64 hex characters>  CHERNOBYL-Setup.exe
-<64 hex characters>  chernobyl-0.4.0-android.apk
-<64 hex characters>  chernobyl-companion-0.4.0-windows-x64.exe
-<64 hex characters>  chernobyl-kitkat-0.4.0-android4.4.apk
+<64 hex characters>  chernobyl-0.5.0-android.apk
+<64 hex characters>  chernobyl-companion-0.5.0-windows-x64.exe
+<64 hex characters>  chernobyl-kitkat-0.5.0-android4.4.apk
 ```
 
 ## Check a file on Windows
@@ -56,7 +56,7 @@ c8cc22bdfb6c244447d2a5beb007f8fd6adcd20fb8632b0e5998c6b96ead7d36
 If you have the Android SDK build tools, you can compare it with:
 
 ```bash
-apksigner verify --print-certs chernobyl-0.4.0-android.apk
+apksigner verify --print-certs chernobyl-0.5.0-android.apk
 ```
 
 Look for the line `certificate SHA-256 digest` and check that it matches.
@@ -72,4 +72,16 @@ Because the Windows app is not code-signed, Windows may show "Windows protected 
 
 You can also right-click the file, choose **Properties**, tick **Unblock** and click **Apply** before you run it.
 
-Next: [Install CHERNOBYL on your PC](Install-the-companion).
+## Troubleshooting
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| The two values differ | The download was cut off, or the file is not the published one | Delete it and download again from the release page. Do not run it |
+| `Select-String` prints nothing | The file name is different, for example `CHERNOBYL-Setup (1).exe` | Look in `SHA256SUMS.txt` for the original name |
+| `Get-FileHash` says it cannot find the path | PowerShell is in another folder | Go to the download folder first: `cd $HOME\Downloads` |
+| Windows still warns after the check | The warning is about the missing code signing, not about the checksum | **More info**, **Run anyway** |
+
+## Next steps
+
+- [Install CHERNOBYL on your PC](Install-the-companion)
+- [Install the app](Install-the-app)

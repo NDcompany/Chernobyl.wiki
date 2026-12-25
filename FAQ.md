@@ -1,67 +1,95 @@
 # FAQ
 
-## What does CHERNOBYL cost?
+## The basics
 
-Nothing. It is free software under the [GNU General Public License v3.0](https://github.com/NDcompany/Chernobyl/blob/main/LICENSE). The agents themselves use your own accounts with their providers, for example your ChatGPT plan's limits for Codex.
+### What does CHERNOBYL cost?
 
-## Do I need an account?
+Nothing. It is free software under the [GNU General Public License v3.0](https://github.com/NDcompany/Chernobyl/blob/main/LICENSE). The agents use your own accounts, and their limits and prices apply.
 
-No. There is no CHERNOBYL account, server or sign-in. Your phone connects straight to your PC after you scan one code.
+### Do I need an account?
 
-## Which agents does it work with?
+No. There is no CHERNOBYL account or sign-in. You scan one code on your PC.
 
-Claude Code, Codex and Google Antigravity with the Windows app, and OpenCode too if you [set up with the script](Set-up-with-the-script). Ollama can be attached as a model runtime but is not an agent. CHERNOBYL is an independent project, not made by or affiliated with Anthropic, OpenAI or Google.
+### Which agents does it work with?
 
-## Which devices does it run on?
+Claude Code, Codex, OpenCode, Antigravity, Hermes, Goose, GitHub Copilot CLI and Crush. They differ in what they ask you and what they can do from the phone: see [Agents](Agents#compare-the-agents). OpenCode needs [the script](Set-up-with-the-script). CHERNOBYL is an independent project and not affiliated with the makers of these agents.
 
-Android 7.0 or later for the phone app, and a separate client for Android 4.4 tablets. The PC side runs on Windows 10 and 11 (64-bit).
+### Does it work with OpenClaw?
 
-## Is it on Google Play?
+No.
 
-No, and not on F-Droid or IzzyOnDroid either. Download it from [GitHub Releases](https://github.com/NDcompany/Chernobyl/releases/latest), and use [Obtainium](Updates-with-Obtainium) for updates.
+### Which devices does it run on?
 
-## Does my code or my prompts go through a CHERNOBYL server?
+Phones with Android 7.0 or later, and Android 4.4 tablets with [their own app](Android-4.4-tablet-client). The PC side runs on Windows 10 and 11, 64-bit. There is no version for iPhone, Mac or Linux.
 
-No. Data moves only between your phone and your PC, encrypted end to end after pairing. The agents still send your prompts to their own providers, as they do at the desk.
+### Is it on Google Play?
 
-## Can I use it away from home?
+No, and not on F-Droid or IzzyOnDroid. Download it from [GitHub](https://github.com/NDcompany/Chernobyl/releases/latest) and use [Obtainium](Updates-with-Obtainium) for updates.
 
-Yes. Turn on **Use it away from home** in the Windows app and scan a new code. It needs no account. Phone and PC find each other over the Tor network and then talk directly when your networks allow it. When they don't, it stays on Tor and is slower.
+### Can I see the app before I set up my PC?
 
-Both sides need version 0.4.0 for the direct connection. Your own ngrok address, Tailscale or another tunnel works too. See [Remote access](Remote-access).
+Yes. Tap **Try the demo** on the welcome screen: [Using demo mode](Using-demo-mode).
 
-## Can I use it with more than one computer?
+### Who makes it?
 
-Yes, from version 0.4.0. See [Several computers](Sessions#several-computers).
+[N&D Co.](https://ndcompany.in) Read more on the [project page](https://ndcompany.in/open-source/chernobyl). You can help: the code is on [GitHub](https://github.com/NDcompany/Chernobyl).
 
-## Can someone who steals my token run commands?
+## Using it
 
-Not beyond loopback: commands also need the paired encrypted session, which only your phone holds. The Windows app applies the same rule behind a tunnel. If you start the companion yourself, add `--require-e2e`.
+### Must my PC be on?
 
-## What happens if I lose my phone?
+Yes. The agents run there. In the Windows app you can keep the PC awake while CHERNOBYL is on.
 
-Open CHERNOBYL on the PC and press **Remove** next to the phone. Its connection closes at once and it is refused from then on. See [Pairing](Pairing#remove-a-phone).
+### Can I use it away from home?
 
-## Can the phone bypass an agent's permissions?
+Yes. Turn on **Use it away from home** on the PC and scan a new code. See [Remote access](Remote-access).
 
-No. Modes that bypass permissions are never reachable from the phone, and the PC checks every decision before the agent continues. The opt-in terminal is the exception you choose: it runs commands without approval prompts, and it is off unless you turn it on.
+### Can I use several phones or several computers?
 
-## Why does Windows warn me about the file?
+Yes, both. See [Several phones and computers](Several-phones-and-computers).
 
-It is not code-signed yet. Each release publishes SHA-256 checksums so you can check that the file is the one published. See [Checking downloads](Checking-downloads).
+### Can I see sessions I started at the PC?
 
-## Has it been tested on real phones?
+Yes, for the folders you added. How far you can go on with them depends on the agent: [Sessions](Sessions#sessions-you-started-on-the-pc).
 
-Not yet. The release app has been checked on an Android 15 emulator against a real companion (pairing, reconnecting after restarts, losing the network, running in the background and revoking a phone). Camera scanning and phone makers' battery settings still need a physical phone. No independent security assessment has been done.
+### Can I edit files on the phone?
 
-## Can I see the app before setting up my PC?
+No. You can read them and review, commit and push changes. Ask an agent to edit.
 
-Yes. Tap **Try the demo** on the welcome screen. See [Using demo mode](Using-demo-mode).
+### Can I send pictures from my gallery?
 
-## Is there a dark theme?
+No. You can take a photo with the camera: [Attach a photo](Voice-typing-and-photos#attach-a-photo).
 
-Yes. Choose **Same as the phone**, **Light** or **Dark** under **Profile**, **Appearance**. The Windows app follows the phone from version 0.4.0.
+### Is there a dark theme?
 
-## Who makes it?
+Yes: **Profile**, **Appearance**. The CHERNOBYL window on the PC changes with it.
 
-CHERNOBYL is made by [N&D Co.](https://ndcompany.in). Its founder, Nakshatra Ranjan Saha, designed and built it. Read more on the [project page](https://ndcompany.in/open-source/chernobyl).
+### Why does an agent not ask me?
+
+Each agent decides what it asks about. Hermes runs most commands without asking unless you [change one setting](Agents#hermes). See also [Approvals](Approvals#troubleshooting).
+
+## Safety
+
+### Does my code go through a CHERNOBYL server?
+
+No. There is none. Data moves between your phone and your PC, encrypted from end to end. The agents send your prompts to their own providers, as they do at the desk.
+
+### What happens if I lose my phone?
+
+On the PC, open CHERNOBYL and press **Remove** next to the phone. It is shut out at once. See [Pairing](Pairing#remove-a-phone).
+
+### Can someone with my access token run commands?
+
+Not from outside the PC. They also need the key that only your phone has. If you run your own tunnel, start the companion with `--require-e2e`: see [Remote access](Remote-access#away-from-home-a-tunnel-cloudflare-tunnel-ngrok-caddy-nginx).
+
+### Can the phone switch off an agent's questions?
+
+Only with **Allow everything**, for one session, after you confirm. The agents' own modes that never ask are not offered. The [terminal](Terminal) is a separate case: it never asks, and it is off until you turn it on at the PC.
+
+### Why does Windows warn me about the file?
+
+It is not code-signed. [Check its checksum](Checking-downloads) before you run it.
+
+### Has it been tested on real phones?
+
+Most tests run on an Android 15 emulator. The app is in daily use on one real phone. Other phones, and version 0.5.0 of the tablet app on a real Android 4.4 tablet, have not been confirmed. No independent security check has been done.
